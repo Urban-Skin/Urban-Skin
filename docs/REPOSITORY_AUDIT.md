@@ -122,13 +122,11 @@ MLflow should be a default service or optional profile is still under review.
   validation metric or evidence that the image is structurally healthy.
 - Container health reports `device=cpu` and `gpu_available=false`; this
   Docker smoke test does not use the host RTX 2050.
-- At the time of the smoke test the separate containers reported healthy. On
-  the later audit follow-up, the Docker Desktop engine pipe was unavailable and
-  the demo endpoints no longer responded; current container state could not be
-  queried. No stop, removal, or cleanup command was run. If the engine is
-  restored and this project is running, stop only this test project with
-  `docker compose -p urban-skin-consolidation-check down`; that preserves its
-  images and disposable bind-mounted storage directory.
+- The old `urban-skin-consolidation-check` project remains untouched. A newer
+  `urban-skin-final-demo` project is active on the same loopback ports but uses
+  fresh temporary storage outside the repository. The separate
+  `urban-skin-defense-audit` project and its persistent `storage/` bind mount
+  were also left untouched.
 
 ## DVC and MLflow
 
@@ -139,12 +137,9 @@ MLflow should be a default service or optional profile is still under review.
 - A follow-up filesystem check found the configured remote directory present
   with nine files under its `files/md5` object tree. This establishes that a
   cache exists, not that it contains every object needed for a fresh checkout.
-- The last successful `dvc status` reported changed audit commands and
-  untracked pipeline outputs, including generated audit/evaluation outputs and
-  checkpoints. It was not reconciled or staged. During the latest follow-up,
-  the configured Python 3.13 executable could not import its standard library,
-  so DVC status could not be rerun. No `dvc repro`, `dvc gc`, remote upload, or
-  cache cleanup was run.
+- The latest `dvc status` reports only `audit: changed command`. The DAG is
+  `audit -> prepare -> train -> evaluate`. No `dvc repro`, `dvc gc`, shared
+  remote upload, or cache cleanup was run.
 - Local MLflow metadata contains 14 experiments and approximately 70 runs,
   including runs in `RUNNING` state at audit time. A local SQLite registry
   exists at `artifacts/urban_skin_registry.db`.
@@ -159,9 +154,9 @@ MLflow should be a default service or optional profile is still under review.
   another machine without a deliberate artifact migration.
 - MLflow tracking/artifacts and registry data remain local; they were not
   uploaded or altered.
-- The documented MLflow UI command was started and returned HTTP 200 during
-  the previous validation pass. On this follow-up, port 5000 no longer
-  responded. No training run or model alias change was made.
+- The native MLflow UI was started with the existing tracking and registry
+  stores and returned HTTP 200 on loopback port 5000. No training run or model
+  alias change was made.
 
 ## Initial validation and risks
 
@@ -174,40 +169,38 @@ MLflow should be a default service or optional profile is still under review.
   removed. YAML parsing still returns the same train/evaluate commands.
 - `docs/rapport_technique.tex` was corrected to use the recorded wall split
   counts and to report the four-epoch YOLO11n result (test mAP50 0.001633).
-  No LaTeX compiler was available, so `docs/rapport_technique.pdf` was not
-  rebuilt; README and compliance documentation flag the PDF as potentially
-  stale.
+  Tectonic 0.17.0 compiled the source successfully, and the refreshed
+  `docs/rapport_technique.pdf` replaced the stale copy.
 - `scripts.render_results` regenerated its marked README results section and
   `reports/model_results.json` from existing local reports/MLflow metadata.
   At that earlier validation point, `scripts.render_results --check` verified
   19 rows. The current snapshot has 24 evaluation rows (19 validation and five
-  held-out test); a read-only Node check matched all 24 README table rows to
-  the JSON values exactly. The Python renderer could not be rerun in this
-  follow-up because the installed Python base runtime is missing its standard
-  library. No training or MLflow mutation was performed.
-- The remote branch state was synchronized at the current base commit; the
-  pre-existing worktree changes have not been compared or merged with later
-  remote commits beyond `git fetch` and the divergence check.
+  held-out test); the renderer check verified the generated outputs and a
+  read-only Node check matched all 24 README table rows to the JSON values
+  exactly. No training or MLflow mutation was performed.
+- The consolidation branch has been published to `origin` and extends base
+  commit `8f84bdc`; `main` and `develop` remain unchanged.
 - Trailing spaces in the two modified `dvc.lock` command lines were removed;
   `git diff --check` passes, with only a line-ending warning for
   `docs/RUNBOOK.md`.
-- Fresh checks pass: all 32 Python tests (using a unique repository-local
+- Fresh checks pass: all 38 Python tests (using a unique repository-local
   pytest temp directory because the default Windows temp path returned
   `WinError 5`), Ruff, the frontend production build, the previous
   generated-results check, and base-plus-monitoring Compose configuration.
   Follow-up link and rendered metric consistency checks passed.
-- GitHub Actions run 15 for published base commit `8f84bdc` failed while
-  collecting pytest tests because `torch` was missing; its frontend job passed.
-  The current worktree CI workflow explicitly installs CPU PyTorch and ONNX
-  dependencies, and the local suite passed, but these changes have no hosted
-  Actions result because they have not been pushed.
-- The API docs, OpenAPI schema, frontend, frontend `/api/health` proxy and
-  MLflow UI all returned HTTP 200 during the previous validation pass. The
-  isolated API and frontend containers reported healthy at that time. These
-  endpoints were not reachable during the latest follow-up because Docker and
-  MLflow were unavailable. A sample inference took 12.033 ms on CPU and
-  returned an uncertain/no-damage result with no condition score; it is not
-  model-quality evidence or a structural-health determination.
+- The historical hosted run on base commit `8f84bdc` failed while collecting
+  pytest tests because `torch` was missing; its frontend job passed. The
+  current workflow installs CPU PyTorch and ONNX dependencies. GitHub Actions
+  run [49156827717](https://github.com/Urban-Skin/Urban-Skin/actions/runs/49156827717)
+  passed for consolidation commit `44a0cf8`.
+- A fresh isolated Compose project uses loopback ports 8181 and 5181 and
+  temporary storage outside the repository. API health, corrosion metadata,
+  Swagger, frontend, and its `/api/health` proxy returned HTTP 200. The
+  one-click corrosion sample completed real ONNX inference; it predicted
+  59.22% Fair Steel Corrosion coverage and an 86.33/100 heuristic condition
+  estimate with `monitor` priority. These are model outputs, not a calibrated
+  health assessment or structural-safety determination. The native MLflow UI
+  also returned HTTP 200 on port 5000.
 - Docker, DVC, MLflow, ONNX, ONNX Runtime, and PyTorch are installed or
   available in the active local environment. Ultralytics was not detected in
   the `.venv` at audit time.
@@ -216,24 +209,16 @@ MLflow should be a default service or optional profile is still under review.
   presented as freshly repeated by this audit.
 - Fresh-clone reproducibility, original dataset license verification, full
   training-data provenance, endpoint authorization, hosted CI for this
-  worktree, and release/deployment operation remain outstanding.
+  documentation-only follow-up, and release/deployment operation remain
+  outstanding.
 
 ## Remaining work and safe next steps
 
-1. Restore the local Python installation/virtual environment and Docker Desktop
-   engine before attempting another local status check or demo launch. The
-   repository data and model artifacts were not modified to address this
-   host-runtime issue.
-2. Re-run `dvc status` after Python is usable. Do not run `dvc repro`, `dvc gc`,
-   or upload objects without separate review; those actions can train models
-   or alter local artifacts.
-3. Configure and verify shared DVC and MLflow artifact storage if another
-   machine must reproduce the project.
-4. Verify original dataset citations and licenses with their publishers.
-5. Rebuild the technical-report PDF from `docs/rapport_technique.tex` with
-   Tectonic or another supported LaTeX compiler after the host toolchain is
-   restored.
-6. Push only after review, then confirm the current CI workflow passes on
-   GitHub. Hosted CI and release deployment have not validated this worktree.
-7. Preserve existing stopped Urban Skin containers and customer storage. Ask
-   before removing containers or changing persistent database/media data.
+1. Verify original dataset citations and licenses with their publishers, and
+   preserve the stated limits on the weak pilot results.
+2. Configure and verify shared DVC and MLflow artifact storage if another
+   machine must reproduce the project; the current DVC remote and registry are
+   local.
+3. Re-run hosted CI after the documentation-only follow-up.
+4. Review release and production deployment separately; no release was
+   triggered. Preserve existing customer storage and unrelated containers.

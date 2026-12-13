@@ -1032,9 +1032,9 @@ permission before sharing inspection media.
 
 The project has no infrastructure dependency or geographical cascade model.
 The prototype uses local SQLite and local file storage. The French academic report has a [LaTeX source](docs/rapport_technique.tex)
-and a [compiled PDF](docs/rapport_technique.pdf). The source was corrected
-during the current audit; the PDF has not yet been rebuilt and may contain
-outdated dataset and YOLO statements.
+and a [compiled PDF](docs/rapport_technique.pdf). The PDF was rebuilt from the
+corrected source with Tectonic 0.17.0 and includes the verified wall split
+counts and the weak YOLO11n test result.
 
 ## Troubleshooting
 

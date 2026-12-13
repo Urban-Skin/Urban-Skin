@@ -15,7 +15,7 @@ or trusted local developer mode. Old `/developer/demo` links redirect to `/demo`
 
 ## 2. Verified state
 
-- The latest pytest run passed all 32 tests. Ruff and the Vite production
+- The latest pytest run passed all 38 tests. Ruff and the Vite production
   build passed.
 - A headless browser verified account protection, project creation and editing,
   search and deletion, two saved corrosion inspections, history and trend,
@@ -38,9 +38,8 @@ or trusted local developer mode. Old `/developer/demo` links redirect to `/demo`
   sample gallery, Swagger, developer results, ONNX metadata and real inference.
   A mixed batch returned an overlay and a per-file error. Ports 5173 and 8000
   were occupied by existing processes during the rehearsal.
-- Hosted CI still reflects the published commit before the local CPU PyTorch
-  workflow fix.
-- The implementation and final documentation edits are local and unstaged.
+- Hosted CI run 49156827717 passed for consolidation commit `44a0cf8`.
+- Follow-up status documentation is being published on the same feature branch.
 
 ### Final documentation
 
@@ -413,10 +412,9 @@ overlays, browser round-trip time and server inference latency.
 - The corrosion export has recorded PyTorch/ONNX parity. DVC has a pointer and
   local cache entry for the derived ONNX model. The separate local MLflow
   Registry has `urban-skin-corrosion` version 1 with alias `champion`.
-- Hosted GitHub Actions for the final changes remain pending. The published
-  reference run predates the local CPU PyTorch fix, and publishing the
-  current worktree requires approval. Show the recorded local checks and
-  identify the historical CI result separately during the demo.
+- GitHub Actions run 49156827717 passed for consolidation commit `44a0cf8`.
+  The earlier failure on base commit `8f84bdc` is historical; show the green
+  run for the consolidation branch when presenting CI.
 - The physical camera check used a temporary browser profile. Allow camera
   access in the presentation browser. If permission or capture fails, use
   **Analyze sample photo** or upload the bundled corrosion JPEGs. The ONNX
@@ -485,7 +483,7 @@ Do not invent:
 
 ## 15. Full-stack defense rehearsal
 
-- The full Python suite passed 32 tests, including ONNX export parity. Ruff,
+- The full Python suite passed 38 tests, including ONNX export parity. Ruff,
   the Vite production build, Compose validation and both Docker builds passed.
   Pytest needed normal Windows access to its temporary fixture directories.
 - Edge used the rebuilt Docker app and disposable account storage to verify
@@ -505,16 +503,17 @@ Do not invent:
   verified 11 measured rows in the README and developer snapshot.
 - The regular defense stack is running on ports 5180 (app) and 8180 (Swagger)
   with the existing persistent storage and the documented local developer
-  flag. MLflow is running on port 5000. Hosted CI for the unpublished worktree
-  and additional full-training or external validation remain pending.
+  flag. MLflow is running on port 5000. Hosted CI passed for consolidation
+  commit `44a0cf8`; additional full-training or external validation remain
+  pending.
 
 ## 16. Repository consolidation audit (2026-12-13)
 
 - Work began from `8f84bdc` on `main`, with `origin/main` and `origin/develop`
   at the same commit. `origin` is `Urban-Skin/Urban-Skin`.
-- A local `chore/repository-consolidation` branch now points to that same base
-  commit. Pre-existing modified, deleted and untracked work remains present and
-  uncommitted. No reset, clean, commit, push or history rewrite was performed.
+- The `chore/repository-consolidation` branch has since been published to
+  `origin`; `main` and `develop` remain unchanged. No force-push or rebase was
+  performed.
 - Both academic cahiers are available: the Deep Learning guide is under
   `docs/` (11 pages) and the MLOps cahier is at the repository root (6 pages).
   The root tracked copies of the Deep Learning guide and project deliverable
@@ -522,18 +521,16 @@ Do not invent:
 - `storage/urban_skin.db` and user inspection media exist locally. Do not
   replace, inspect individual content, or remove this persistent data during
   consolidation without explicit approval and a recovery backup.
-- Two stopped Urban Skin Compose generations remain in Docker:
-  `urban-skin-defense-audit` and `projetdeeplearningmlops`. The former API has
-  bind mounts for models, processed data and persistent storage. Neither
-  project was removed. An unrelated `docker-hadoop` Compose project remains
-  active and untouched.
+- The `urban-skin-defense-audit` stack and the separate
+  `urban-skin-final-demo` stack are active. The former uses the existing
+  persistent `storage/` bind mount and was not changed; the latter uses
+  temporary storage outside the repository. Historical stopped projects and
+  the unrelated active `docker-hadoop` project were left untouched.
 - DVC has a local-only `storage/dvc-remote`. A follow-up filesystem check
   found nine cache objects there, but this does not prove that all required
-  objects are cached. The last successful `dvc status` reported changed audit
-  commands and untracked pipeline outputs. DVC status could not be rerun in
-  the latest follow-up because the installed Python 3.13 base runtime lacks
-  its standard library. No DVC reproduction, garbage collection, or upload was
-  run.
+  objects are cached. The latest `dvc status` reports only `audit: changed
+  command`; the DAG remains `audit -> prepare -> train -> evaluate`. No DVC
+  reproduction, garbage collection, or shared-remote upload was run.
 - Local MLflow contains 14 experiments and approximately 70 runs, with
   registry metadata in `artifacts/urban_skin_registry.db`. Read-only
   inspection verified registered ONNX source files, SHA-256 tags, and
@@ -541,8 +538,8 @@ Do not invent:
   `candidate` is v2 (Residual U-Net); v3 is registered without an alias. The
   other three dataset candidate aliases point to v2. These are local registry
   pointers, not production approvals; their file URIs are absolute Windows
-  paths. The MLflow UI returned HTTP 200 in the previous validation pass but
-  no longer responds in the latest follow-up.
+  paths. The native MLflow UI currently returns HTTP 200 on loopback port
+  5000; it is not a shared tracking service.
 - `git diff --check` passes, with a line-ending warning for `docs/RUNBOOK.md`.
 - Removed only ignored, reproducible `.pytest_cache/`, `.ruff_cache/`,
   `frontend/dist/`, and source/test/script `__pycache__/` directories.
@@ -559,53 +556,50 @@ Do not invent:
   non-destructive inventory and remaining deliverables. MLflow lineage,
   dataset inventory, and model limitations are documented in
   [DATASETS.md](docs/DATASETS.md) and [MODEL_CARD.md](docs/MODEL_CARD.md).
-- A separate `urban-skin-consolidation-check` Compose stack was built and
-  verified at `http://localhost:5181` (frontend) and `http://localhost:8181`
-  (API/Swagger at `/docs`). Both containers reported healthy; the frontend and
-  same-origin `/api/health` proxy returned HTTP 200. It used disposable
-  storage at `artifacts/consolidation-smoke-storage`; existing stopped projects
-  and persistent `storage/` were not touched. On the latest follow-up the
-  Docker Desktop engine pipe was unavailable, so current container state and
-  the endpoint responses could not be rechecked.
-- A real sample-image inference returned in 12.033 ms on CPU. It reported no
-  detected damage but marked the result `Uncertain`, with a null condition
-  score and an explicit retake warning. Do not present it as a healthy
-  classification. Docker reports no GPU available, so this stack does not use
-  the host RTX 2050.
+- A fresh isolated Compose project, `urban-skin-final-demo`, is running at
+  `http://127.0.0.1:5181` (frontend) and `http://127.0.0.1:8181` (API/Swagger).
+  API health, corrosion metadata, Swagger, frontend, and the same-origin
+  `/api/health` proxy returned HTTP 200. It uses temporary storage outside the
+  repository; the existing `urban-skin-defense-audit` stack and persistent
+  `storage/` were not changed.
+- The frontend one-click corrosion sample completed real ONNX inference. It
+  predicted 59.22% Fair Steel Corrosion coverage and an 86.33/100 heuristic
+  condition estimate with `monitor` priority. These predictions are not a
+  calibrated health assessment or structural-safety determination. Docker
+  reports no GPU available, so inference uses CPU, not the host RTX 2050.
 - Compose health checks and the frontend's healthy-API dependency are verified.
   The added `DATABASE_URL` and `STORAGE_ROOT` overrides keep smoke tests isolated.
 - `docker compose -p urban-skin-consolidation-check down` stops and removes only
   the isolated test containers/network; it preserves built images and the
   disposable bind-mounted storage directory.
-- Fresh checks in this consolidation pass: 32 Python tests passed (3 existing
+- Fresh checks in this consolidation pass: 38 Python tests passed (3 existing
   deprecation warnings), Ruff passed, `npm run build` passed, the results
   renderer previously verified its then-current result rows, and base plus
   monitoring Compose configuration parsed successfully. A follow-up Node
   comparison matched all 24 current README result rows to the JSON snapshot.
   Pytest needed `--basetemp` under the repository because Windows denied
   access to its default temp directory.
-- The frontend page and `/api/health` proxy, API Swagger/OpenAPI, and MLflow UI
-  all returned HTTP 200. MLflow and the isolated demo stack are currently
-  not reachable in the latest follow-up: Docker Desktop's engine pipe is
-  unavailable and port 5000 has no response. No cleanup or stop command was
-  issued. When available, the MLflow registry remains a native host process,
-  not part of Docker.
-- The published base commit's latest hosted CI run failed in pytest collection
+- The native MLflow UI is running at `http://127.0.0.1:5000` and returned
+  HTTP 200. It uses the existing local `mlruns` backend and
+  `artifacts/urban_skin_registry.db`; no run or alias was changed. Its missing
+  Python dependencies were supplied through an isolated temporary import path
+  because the normal environment repair encountered a Windows file lock.
+- The published base commit's historical hosted CI run failed in pytest collection
   because the workflow did not install `torch`; the frontend job passed. The
   current worktree CI YAML now explicitly installs CPU PyTorch and ONNX
-  dependencies, and the local suite passed, but these unpublished changes have
-  no hosted CI result yet.
+  dependencies, and the local suite passed. GitHub Actions run
+  [49156827717](https://github.com/Urban-Skin/Urban-Skin/actions/runs/49156827717)
+  passed for commit `44a0cf8`.
 - The remaining completion gates are external or environment-dependent:
-  restore the host Python/Docker runtimes, re-run DVC status, verify dataset
-  licenses with publishers, configure portable shared artifacts, and obtain a
-  green hosted CI run after an approved push. No new training, upload, commit,
-  or push is implied.
+  verify dataset licenses with publishers, configure portable shared artifacts,
+  validate this documentation-only follow-up, and review release deployment
+  separately. No new training,
+  dataset upload, or release was performed.
 - Added [academic compliance](docs/ACADEMIC_COMPLIANCE.md),
   [dataset inventory](docs/DATASETS.md), and [model card](docs/MODEL_CARD.md)
   documents and linked them from the README. Dataset license verification,
   portable shared artifact storage, hosted CI, and release deployment remain
   open.
 - Corrected the technical report's LaTeX source with the verified wall split
-  counts and weak YOLO11n test result. No LaTeX compiler was available, so
-  `docs/rapport_technique.pdf` is still older than its source; the README warns
-  not to rely on that PDF until it is rebuilt.
+  counts and weak YOLO11n test result. Tectonic 0.17.0 compiled it successfully
+  and replaced the stale `docs/rapport_technique.pdf`.

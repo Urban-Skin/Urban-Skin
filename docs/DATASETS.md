@@ -16,6 +16,32 @@ local and are not included in Git.
 | RDD2022 | A local test-only copy was reported | Road-damage detection | No usable local train/validation protocol was established, so this repository claims no trained model result for it. |
 | RescueNet | Not present in the local project | None | Excluded from experiments; no result is claimed. |
 
+## Collaboration storage status
+
+- The configured DVC remote is named `local` and resolves to
+  `storage/dvc-remote` on this workstation. It is not a shared remote. Nine
+  objects were found in its local cache, but that does not establish that the
+  datasets or all pipeline artifacts are available to another collaborator.
+  No shared remote is configured, and no dataset objects have been pushed to
+  one.
+- `.env.example` points MLflow to the local `file:./mlruns` store. The model
+  registry is a local SQLite database at
+  `artifacts/urban_skin_registry.db`; neither is a shared tracking service or
+  artifact store. No private MLflow URL is configured.
+- The project has no approved cloud provider, private hostname, or
+  authentication service recorded. Do not substitute a guessed endpoint or
+  commit credentials. After the organization approves a provider, use its
+  private object-store URI for DVC (for example
+  `s3://<approved-bucket>/urban-skin/dvc`) and a private HTTPS MLflow endpoint
+  (for example `https://<approved-mlflow-host>`). Configure MLflow with a
+  shared database backend and an artifact root such as
+  `s3://<approved-bucket>/urban-skin/mlflow-artifacts`.
+- Recommended authentication pattern, subject to that approval: grant each
+  collaborator least-privilege access through the storage provider's SSO or
+  short-lived identity; protect the MLflow endpoint with organization SSO over
+  HTTPS; and grant the MLflow service its own workload identity for artifact
+  writes. Keep credentials outside Git and local `.env` files.
+
 ## Reproducibility and licensing
 
 - The source datasets are not committed. Obtain each dataset from its original
