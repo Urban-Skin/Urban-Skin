@@ -6,7 +6,9 @@
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage{hyperref}
+\usepackage{graphicx}
 \usepackage{pgfplots}
+\graphicspath{{results/}{docs/results/}}
 \geometry{margin=2.3cm}
 \pgfplotsset{compat=1.18}
 
@@ -23,8 +25,8 @@ pré-dépistage de dommages visibles sur des infrastructures. Le projet couvre
 la préparation indépendante de plusieurs jeux de données, l'entraînement et
 l'évaluation de modèles de segmentation, le suivi d'expériences avec MLflow,
 une API FastAPI et une interface React. Les résultats présentés proviennent
-de petits essais locaux sur validation et ne constituent pas une mesure de
-performance finale ni une certification de sécurité.
+de petits essais locaux sur validation et de deux évaluations sur des jeux de
+test annotés. Ils décrivent les performances observées dans ce protocole.
 \end{abstract}
 
 \section{Objectif et périmètre}
@@ -35,20 +37,24 @@ revue et aperçu coloré du masque. Le système est une aide à l'inspection
 visuelle. Il ne remplace ni une expertise d'ingénieur, ni une inspection
 physique, ni une décision de sécurité.
 
+Le périmètre réalisé privilégie la segmentation par jeu de données. Le
+détecteur RDD2022, l'évaluation par pays tenu à l'écart et le graphe de
+dépendances proposés initialement restent à réaliser.
+
 \section{Données}
 
 Chaque source conserve son vocabulaire de classes et son manifeste propres.
 Les données originales ne sont pas fusionnées entre jeux.
 
 \begin{center}
-\begin{tabular}{p{2.7cm}p{3.3cm}p{8.0cm}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{8.0cm}}
 \toprule
 \textbf{Jeu de données} & \textbf{Annotations locales} & \textbf{Utilisation et limites} \\
 \midrule
 DACL10K & Polygones, 19 classes ; 6\,935 entraînement, 975 validation, 1\,012 testdev &
 Segmentation d'éléments et dommages d'infrastructure. Les essais rapportés sont courts. \\
-Défauts de murs & Boîtes YOLO ; 1\,416 images d'entraînement &
-Un adaptateur convertit les boîtes en masques rectangulaires approximatifs. Le modèle YOLO n'a pas été entraîné. \\
+Défauts de murs & Boîtes YOLO ; 1\,125 entraînement, 141 validation, 150 test &
+Un adaptateur convertit les boîtes en masques rectangulaires approximatifs. Un YOLO11n a été entraîné quatre époques sur 256 images à 192 pixels, mais son mAP50 test de 0.001633 est trop faible pour un détecteur utile. \\
 Façades & Polygones COCO ; 2\,035 entraînement, 108 validation, 83 test &
 Les catégories incluent des éléments de scène qui ne sont pas nécessairement des dommages. \\
 Corrosion & Masques de classes ; 396 entraînement, 44 validation &
@@ -73,15 +79,18 @@ blocs résiduels. Une pondération de la perte de cross-entropie est utilisée
 pour limiter la domination du fond lorsque les classes sont déséquilibrées.
 
 Les expériences sont suivies dans MLflow avec les paramètres et métriques
-disponibles. L'API charge des checkpoints PyTorch locaux. Le tableau de bord
-React permet de téléverser une séquence, d'utiliser la caméra du navigateur,
-d'afficher un masque prédit, d'examiner un classement heuristique et
-d'exporter les résultats JSON. DVC couvre actuellement un audit DACL10K,
-mais ne reproduit pas encore toute la matrice multi-jeux d'expériences.
+disponibles. L'API charge des checkpoints PyTorch locaux et peut exécuter le
+modèle de corrosion exporté via ONNX Runtime sur CPU. Le parcours client React
+enregistre les projets et inspections dans SQLite avec leurs photographies
+locales. La console développeur affiche les masques, le classement, la capture
+webcam, les temps de réponse et l'export JSON. DVC contient une étape d'audit
+DACL10K et un pointeur pour l'export ONNX de corrosion. Le registre MLflow local
+associe à cet export la version 1 et l'alias \texttt{champion}. Docker Compose
+a été vérifié avec Nginx, FastAPI et une prédiction réelle via ONNX Runtime.
 
 \section{Protocole d'évaluation}
 
-Les métriques sont calculées sur les masques de validation :
+Les métriques sont calculées sur les masques annotés de la partition évaluée :
 \begin{itemize}
   \item \textbf{IoU moyen (mIoU)} : intersection sur union par classe, puis
   moyenne sur les classes évaluables ;
@@ -89,7 +98,7 @@ Les métriques sont calculées sur les masques de validation :
   des pixels prédits et réels.
 \end{itemize}
 
-Les résultats ci-dessous sont des essais CPU limités à 64 ou 128 exemples
+Le tableau principal rassemble des essais CPU limités à 64 ou 128 exemples
 d'entraînement et à une ou deux époques. Pour la façade, les 108 exemples de
 validation ont été évalués après correction des coordonnées des polygones COCO
 (coordonnées en pixels normalisées par la largeur et la hauteur). Les autres
@@ -146,12 +155,51 @@ FloodNet & Residual U-Net & 64, 1 époque & 64 & 0.069069 & 0.089783 \\
 \caption{mIoU des essais limités rapportés dans le tableau. D : DACL10K, F : façades, C : corrosion, N : FloodNet.}
 \end{figure}
 
-Un essai distinct de Tiny U-Net pondéré sur la corrosion (512 exemples,
-5 époques) a obtenu IoU 0.368003 et Dice 0.538015 sur son échantillon de
-validation enregistré. Son budget différent interdit une comparaison directe
-avec les lignes principales. Les scores nuls sur DACL10K et faibles sur
-plusieurs autres essais montrent que le pipeline fonctionne, mais que les
-modèles nécessitent davantage d'entraînement et d'analyse par classe.
+Le Tiny U-Net pondéré de corrosion a utilisé 396 images d'entraînement en
+cinq époques, pour une limite configurée de 512. Sur les 44 images de validation,
+il obtient un mIoU de 0.368003 et un Dice de 0.538015. Une seule classe de
+premier plan a pu être évaluée dans ce sous-ensemble
+(\emph{Fair Steel Corrosion}). Le budget d'entraînement diffère
+de celui des essais du tableau. Les résultats nuls sur DACL10K et les faibles
+scores sur plusieurs autres essais indiquent une capacité de segmentation
+encore limitée dans ce protocole.
+
+\begin{center}
+\begin{tabular}{llrrr}
+\toprule
+\textbf{Jeu de test} & \textbf{Modèle retenu} & \textbf{Images} & \textbf{mIoU} & \textbf{Dice} \\
+\midrule
+Façades & Tiny U-Net & 83 & 0.054122 & 0.070233 \\
+FloodNet & Residual U-Net & 448 & 0.064729 & 0.085016 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Ces deux jeux de test sont annotés. Les checkpoints ont été choisis sur la
+validation avant les mesures de test. Le dossier source \texttt{Test} de
+corrosion est utilisé comme validation par le projet et il n'existe pas de
+jeu de test indépendant pour ce résultat. Les résultats par classe et les
+identifiants d'expériences sont conservés dans le README et le rapport JSON.
+
+\paragraph{Détection YOLO sur les défauts de murs.} Un YOLO11n entraîné depuis
+zéro pendant quatre époques sur 256 images à 192 pixels a obtenu, sur 150 images
+de test, une précision de 0.001814, un rappel de 0.086420, un mAP@0.50 de
+0.001633 et un mAP@0.50:0.95 de 0.000770. Ces performances très faibles ne
+constituent pas un détecteur utile. Ce protocole est distinct de la
+segmentation par masques approximatifs dérivés des boîtes.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\textwidth]{corrosion-confusion-matrix.png}
+\caption{Matrice de confusion par pixel sur les 44 images de validation de corrosion.}
+\end{figure}
+
+\paragraph{Parité de l'export ONNX.} Sur l'entrée de contrôle générée avec
+une graine fixe (128 par 128 pixels, lot de taille 1), PyTorch et ONNX Runtime
+ont produit les mêmes classes par pixel. Le benchmark local utilise un fil
+CPU par moteur, cinq passages de mise en chauffe et trente passages chronométrés.
+Ce contrôle porte sur l'export et le temps du calcul direct. Les mesures et
+le contexte d'exécution sont dans \texttt{reports/onnx\_corrosion.json}.
 
 \section{Application et décision}
 
@@ -170,16 +218,20 @@ structurelle ou un graphe géospatial de propagation.
 \section{Limites et travaux futurs}
 
 \begin{itemize}
-  \item augmenter les budgets d'entraînement, ajouter une analyse par classe
+  \item augmenter les budgets d'entraînement, approfondir l'analyse par classe
   et répéter les expériences avec des graines contrôlées ;
-  \item entraîner YOLO sur les données de murs et obtenir les splits annotés
-  nécessaires pour RDD2022 avant de publier des métriques de détection ;
+  \item améliorer l'expérience YOLO sur les données de murs et obtenir les
+  splits annotés nécessaires pour RDD2022 avant de publier des métriques de
+  détection fiables ;
   \item mesurer sur l'ensemble des validations et comparer les architectures
   à protocole identique ;
-  \item compléter le pipeline DVC multi-jeux, l'export ONNX, le monitoring et
-  l'analyse de priorité par dépendances réelles ;
-  \item construire et tester les images Docker sur une machine où le moteur
-  Docker est actif.
+  \item étendre le suivi DVC aux autres checkpoints et compléter la
+  reproductibilité à partir d'un clone neuf ;
+  \item ajouter un suivi persistant des incidents et de la dérive. La version
+  actuelle expose l'état de l'API et les temps de traitement par requête ;
+  \item valider les modifications locales de CI sur GitHub Actions et
+  répéter le test avec une webcam physique. Le test automatisé utilise une
+  caméra synthétique.
 \end{itemize}
 
 \section{Conclusion}

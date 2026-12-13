@@ -1,0 +1,62 @@
+name: Release Urban Skin
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: urban-skin-release
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    uses: ./.github/workflows/ci-tests.yml
+  publish:
+    needs: verify
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      registry: ${{ steps.images.outputs.registry }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: images
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          registry="ghcr.io/${GITHUB_REPOSITORY,,}"
+          printf 'registry=%s\n' "$registry" >> "$GITHUB_OUTPUT"
+          printf '%s' "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker build -f backend/Dockerfile -t "$registry/api:$GITHUB_SHA" .
+          docker build -f frontend/Dockerfile -t "$registry/web:$GITHUB_SHA" .
+          docker push "$registry/api:$GITHUB_SHA"
+          docker push "$registry/web:$GITHUB_SHA"
+  staging:
+    needs: publish
+    if: vars.URBAN_SKIN_DEPLOY_ENABLED == 'true'
+    runs-on: [self-hosted, Windows, urban-skin]
+    environment: staging
+    steps:
+      - name: Deploy and verify on the local staging host
+        shell: powershell
+        env:
+          REGISTRY: ${{ needs.publish.outputs.registry }}
+          RELEASE_ROOT: ${{ vars.URBAN_SKIN_RELEASE_ROOT }}
+        run: |
+          Set-Location -LiteralPath $env:RELEASE_ROOT
+          .\scripts\release.ps1 -Environment staging -Registry $env:REGISTRY -Tag $env:GITHUB_SHA
+  production:
+    needs: [publish, staging]
+    runs-on: [self-hosted, Windows, urban-skin]
+    environment: production
+    steps:
+      - name: Promote the staging-tested images
+        shell: powershell
+        env:
+          REGISTRY: ${{ needs.publish.outputs.registry }}
+          RELEASE_ROOT: ${{ vars.URBAN_SKIN_RELEASE_ROOT }}
+        run: |
+          Set-Location -LiteralPath $env:RELEASE_ROOT
+          .\scripts\release.ps1 -Environment prod -Registry $env:REGISTRY -Tag $env:GITHUB_SHA

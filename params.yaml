@@ -1,0 +1,12 @@
+comparison:
+  seed: 42
+  image_size: 128
+  batch_size: 8
+  epochs: 5
+  training_cap: 256
+  validation_cap: 128
+  cpu_threads: 4
+  learning_rate: 0.001
+  folds: 3
+  cv_cap: 128
+  cv_epochs: 3

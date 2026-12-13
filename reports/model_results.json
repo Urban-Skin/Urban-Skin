@@ -1,0 +1,2365 @@
+{
+  "schema_version": 1,
+  "results": [
+    {
+      "dataset": "dacl10k",
+      "architecture": "tiny_unet",
+      "variant": "Tiny comparison",
+      "split": "validation",
+      "samples": 128,
+      "training_samples": 128,
+      "training_sample_cap": null,
+      "epochs": 2,
+      "image_size": 128,
+      "mean_iou": 0.0,
+      "mean_dice": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "size_bytes": 111041,
+      "parameter_count": 26004,
+      "device": "cpu",
+      "latency_ms": 5.5936,
+      "latency_forwards": 25,
+      "latency_cpu_threads": 4,
+      "checkpoint": "dacl10k_tiny_unet_comparison.pt",
+      "run_id": "b1bf4eeed8384e9fafa01238cc9d5521",
+      "experiment_id": "619581189207503918",
+      "train_run_id": "219391fdb2114eb78c98d55005f11349",
+      "source": "Read-only PyTorch evaluation of the existing checkpoint",
+      "note": "Re-evaluation verified against the existing MLflow run.",
+      "per_class": {
+        "ACrack": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "Bearing": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "Cavity": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "Crack": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "Drainage": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "EJoint": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "Efflorescence": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "ExposedRebars": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "Graffiti": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "Hollowareas": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "JTape": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "PEquipment": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "Restformwork": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "Rockpocket": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "Rust": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "Spalling": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "WConccor": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "Weathering": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "Wetspot": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        }
+      }
+    },
+    {
+      "dataset": "dacl10k",
+      "architecture": "residual_unet",
+      "variant": "Residual comparison",
+      "split": "validation",
+      "samples": 128,
+      "training_samples": 128,
+      "training_sample_cap": null,
+      "epochs": 2,
+      "image_size": 128,
+      "mean_iou": 0.0,
+      "mean_dice": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "size_bytes": 1983940,
+      "parameter_count": 488372,
+      "device": "cpu",
+      "latency_ms": 28.1154,
+      "latency_forwards": 25,
+      "latency_cpu_threads": 4,
+      "checkpoint": "dacl10k_residual_unet.pt",
+      "run_id": "659a43de775249e3a4e55baee8839c11",
+      "experiment_id": "385824080492640274",
+      "train_run_id": "51a348d8bdb0495e9ded626ede1a5cb9",
+      "source": "Read-only PyTorch evaluation of the existing checkpoint",
+      "note": "Re-evaluation verified against the existing MLflow run.",
+      "per_class": {
+        "ACrack": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "Bearing": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "Cavity": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "Crack": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "Drainage": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "EJoint": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "Efflorescence": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "ExposedRebars": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "Graffiti": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "Hollowareas": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "JTape": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "PEquipment": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "Restformwork": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "Rockpocket": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "Rust": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "Spalling": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "WConccor": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "Weathering": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "Wetspot": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        }
+      }
+    },
+    {
+      "dataset": "dacl10k",
+      "architecture": "tiny_unet",
+      "variant": "Matched budget",
+      "split": "validation",
+      "samples": 128,
+      "training_samples": 256,
+      "training_sample_cap": 256,
+      "epochs": 5,
+      "image_size": 128,
+      "mean_iou": 0,
+      "mean_dice": 0,
+      "precision": 0,
+      "recall": 0,
+      "size_bytes": 111247,
+      "parameter_count": 26004,
+      "device": "cpu",
+      "latency_ms": 20.31135,
+      "latency_forwards": 20,
+      "latency_cpu_threads": 4,
+      "checkpoint": "dacl10k_tiny_unet.pt",
+      "run_id": "101f40c03357408fba025d43a7715a20",
+      "experiment_id": "619581189207503918",
+      "train_run_id": "80b5eb2844fc4135bb27e22f622561a9",
+      "source": "Read-only PyTorch evaluation of the existing checkpoint",
+      "note": "Seeded comparison protocol.",
+      "per_class": {
+        "ACrack": {
+          "iou": 0,
+          "dice": 0,
+          "precision": 0,
+          "recall": 0
+        },
+        "Bearing": {
+          "iou": 0,
+          "dice": 0,
+          "precision": 0,
+          "recall": 0
+        },
+        "Cavity": {
+          "iou": 0,
+          "dice": 0,
+          "precision": 0,
+          "recall": 0
+        },
+        "Crack": {
+          "iou": 0,
+          "dice": 0,
+          "precision": 0,
+          "recall": 0
+        },
+        "Drainage": {
+          "iou": 0,
+          "dice": 0,
+          "precision": 0,
+          "recall": 0
+        },
+        "EJoint": {
+          "iou": 0,
+          "dice": 0,
+          "precision": 0,
+          "recall": 0
+        },
+        "Efflorescence": {
+          "iou": 0,
+          "dice": 0,
+          "precision": 0,
+          "recall": 0
+        },
+        "ExposedRebars": {
+          "iou": 0,
+          "dice": 0,
+          "precision": 0,
+          "recall": 0
+        },
+        "Graffiti": {
+          "iou": 0,
+          "dice": 0,
+          "precision": 0,
+          "recall": 0
+        },
+        "Hollowareas": {
+          "iou": 0,
+          "dice": 0,
+          "precision": 0,
+          "recall": 0
+        },
+        "JTape": {
+          "iou": 0,
+          "dice": 0,
+          "precision": 0,
+          "recall": 0
+        },
+        "PEquipment": {
+          "iou": 0,
+          "dice": 0,
+          "precision": 0,
+          "recall": 0
+        },
+        "Restformwork": {
+          "iou": 0,
+          "dice": 0,
+          "precision": 0,
+          "recall": 0
+        },
+        "Rockpocket": {
+          "iou": 0,
+          "dice": 0,
+          "precision": 0,
+          "recall": 0
+        },
+        "Rust": {
+          "iou": 0,
+          "dice": 0,
+          "precision": 0,
+          "recall": 0
+        },
+        "Spalling": {
+          "iou": 0,
+          "dice": 0,
+          "precision": 0,
+          "recall": 0
+        },
+        "WConccor": {
+          "iou": 0,
+          "dice": 0,
+          "precision": 0,
+          "recall": 0
+        },
+        "Weathering": {
+          "iou": 0,
+          "dice": 0,
+          "precision": 0,
+          "recall": 0
+        },
+        "Wetspot": {
+          "iou": 0,
+          "dice": 0,
+          "precision": 0,
+          "recall": 0
+        }
+      }
+    },
+    {
+      "dataset": "dacl10k",
+      "architecture": "residual_unet",
+      "variant": "Matched budget",
+      "split": "validation",
+      "samples": 128,
+      "training_samples": 256,
+      "training_sample_cap": 256,
+      "epochs": 5,
+      "image_size": 128,
+      "mean_iou": 0.005214,
+      "mean_dice": 0.009695,
+      "precision": 0.023143,
+      "recall": 0.008323,
+      "size_bytes": 1984516,
+      "parameter_count": 488372,
+      "device": "cpu",
+      "latency_ms": 31.88345,
+      "latency_forwards": 20,
+      "latency_cpu_threads": 4,
+      "checkpoint": "dacl10k_residual_unet.pt",
+      "run_id": "50d9c4c290ea4333a52ee0ee60e71aeb",
+      "experiment_id": "385824080492640274",
+      "train_run_id": "9d8f890d5c934cc9bf31d03708b04dda",
+      "source": "Read-only PyTorch evaluation of the existing checkpoint",
+      "note": "Seeded comparison protocol.",
+      "per_class": {
+        "ACrack": {
+          "iou": 0,
+          "dice": 0,
+          "precision": 0,
+          "recall": 0
+        },
+        "Bearing": {
+          "iou": 0,
+          "dice": 0,
+          "precision": 0,
+          "recall": 0
+        },
+        "Cavity": {
+          "iou": 0,
+          "dice": 0,
+          "precision": 0,
+          "recall": 0
+        },
+        "Crack": {
+          "iou": 0,
+          "dice": 0,
+          "precision": 0,
+          "recall": 0
+        },
+        "Drainage": {
+          "iou": 0,
+          "dice": 0,
+          "precision": 0,
+          "recall": 0
+        },
+        "EJoint": {
+          "iou": 0,
+          "dice": 0,
+          "precision": 0,
+          "recall": 0
+        },
+        "Efflorescence": {
+          "iou": 0,
+          "dice": 0,
+          "precision": 0,
+          "recall": 0
+        },
+        "ExposedRebars": {
+          "iou": 0,
+          "dice": 0,
+          "precision": 0,
+          "recall": 0
+        },
+        "Graffiti": {
+          "iou": 0,
+          "dice": 0,
+          "precision": 0,
+          "recall": 0
+        },
+        "Hollowareas": {
+          "iou": 0,
+          "dice": 0,
+          "precision": 0,
+          "recall": 0
+        },
+        "JTape": {
+          "iou": 0,
+          "dice": 0,
+          "precision": 0,
+          "recall": 0
+        },
+        "PEquipment": {
+          "iou": 0.013233,
+          "dice": 0.02612,
+          "precision": 0.265088,
+          "recall": 0.013737
+        },
+        "Restformwork": {
+          "iou": 0,
+          "dice": 0,
+          "precision": 0,
+          "recall": 0
+        },
+        "Rockpocket": {
+          "iou": 0,
+          "dice": 0,
+          "precision": 0,
+          "recall": 0
+        },
+        "Rust": {
+          "iou": 0.085825,
+          "dice": 0.158083,
+          "precision": 0.174636,
+          "recall": 0.144395
+        },
+        "Spalling": {
+          "iou": 0,
+          "dice": 0,
+          "precision": 0,
+          "recall": 0
+        },
+        "WConccor": {
+          "iou": 0,
+          "dice": 0,
+          "precision": 0,
+          "recall": 0
+        },
+        "Weathering": {
+          "iou": 0,
+          "dice": 0,
+          "precision": 0,
+          "recall": 0
+        },
+        "Wetspot": {
+          "iou": 0,
+          "dice": 0,
+          "precision": 0,
+          "recall": 0
+        }
+      }
+    },
+    {
+      "dataset": "walls",
+      "architecture": "tiny_unet",
+      "variant": "Matched budget",
+      "split": "validation",
+      "samples": 128,
+      "training_samples": 256,
+      "training_sample_cap": 256,
+      "epochs": 5,
+      "image_size": 128,
+      "mean_iou": 0.004892,
+      "mean_dice": 0.009551,
+      "precision": 0.005185,
+      "recall": 0.060436,
+      "size_bytes": 110051,
+      "parameter_count": 25766,
+      "device": "cpu",
+      "latency_ms": 6.48145,
+      "latency_forwards": 20,
+      "latency_cpu_threads": 4,
+      "checkpoint": "walls_tiny_unet.pt",
+      "run_id": "b3540dd14d1540ebb1765a7c641e7e19",
+      "experiment_id": "329115653074743777",
+      "train_run_id": "8b0c4f8a390c4647ade140cd99807bd5",
+      "source": "Read-only PyTorch evaluation of the existing checkpoint",
+      "note": "Seeded comparison protocol.",
+      "per_class": {
+        "crack": {
+          "iou": 0,
+          "dice": 0,
+          "precision": 0,
+          "recall": 0
+        },
+        "mold": {
+          "iou": 0,
+          "dice": 0,
+          "precision": 0,
+          "recall": 0
+        },
+        "peeling_paint": {
+          "iou": 0.024462,
+          "dice": 0.047755,
+          "precision": 0.025926,
+          "recall": 0.302181
+        },
+        "stairstep_crack": {
+          "iou": 0,
+          "dice": 0,
+          "precision": 0,
+          "recall": 0
+        },
+        "water_seepage": {
+          "iou": 0,
+          "dice": 0,
+          "precision": 0,
+          "recall": 0
+        }
+      }
+    },
+    {
+      "dataset": "walls",
+      "architecture": "residual_unet",
+      "variant": "Matched budget",
+      "split": "validation",
+      "samples": 128,
+      "training_samples": 256,
+      "training_sample_cap": 256,
+      "epochs": 5,
+      "image_size": 128,
+      "mean_iou": 0.167579,
+      "mean_dice": 0.272851,
+      "precision": 0.294709,
+      "recall": 0.355076,
+      "size_bytes": 1982250,
+      "parameter_count": 487910,
+      "device": "cpu",
+      "latency_ms": 28.10425,
+      "latency_forwards": 20,
+      "latency_cpu_threads": 4,
+      "checkpoint": "walls_residual_unet.pt",
+      "run_id": "e40cb9e2d2ef404692dd78e76d498e1c",
+      "experiment_id": "619894638133244939",
+      "train_run_id": "09e1354824ee4ae99fdb7f8daeffb8af",
+      "source": "Read-only PyTorch evaluation of the existing checkpoint",
+      "note": "Seeded comparison protocol.",
+      "per_class": {
+        "crack": {
+          "iou": 0.289485,
+          "dice": 0.448993,
+          "precision": 0.519378,
+          "recall": 0.395408
+        },
+        "mold": {
+          "iou": 0.115859,
+          "dice": 0.207659,
+          "precision": 0.125228,
+          "recall": 0.607618
+        },
+        "peeling_paint": {
+          "iou": 0.257484,
+          "dice": 0.409523,
+          "precision": 0.33303,
+          "recall": 0.531631
+        },
+        "stairstep_crack": {
+          "iou": 0.174862,
+          "dice": 0.297673,
+          "precision": 0.390451,
+          "recall": 0.240521
+        },
+        "water_seepage": {
+          "iou": 0.000204,
+          "dice": 0.000407,
+          "precision": 0.105455,
+          "recall": 0.000204
+        }
+      }
+    },
+    {
+      "dataset": "facade",
+      "architecture": "tiny_unet",
+      "variant": "Corrected facade labels",
+      "split": "validation",
+      "samples": 108,
+      "training_samples": 128,
+      "training_sample_cap": null,
+      "epochs": 2,
+      "image_size": 128,
+      "mean_iou": 0.058027,
+      "mean_dice": 0.073439,
+      "precision": 0.058027,
+      "recall": 0.1,
+      "size_bytes": 110719,
+      "parameter_count": 25868,
+      "device": "cpu",
+      "latency_ms": 6.0325,
+      "latency_forwards": 25,
+      "latency_cpu_threads": 4,
+      "checkpoint": "facade_tiny_unet_weighted.pt",
+      "run_id": "aa6798ea74074018ba96a951fdf27a7b",
+      "experiment_id": "220164750230908244",
+      "train_run_id": "0f4f39e809ac4d61bb86793952d7078f",
+      "source": "Read-only PyTorch evaluation of the existing checkpoint",
+      "note": "Re-evaluation verified against the existing MLflow run.",
+      "per_class": {
+        "balcony-fence_1": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "car_2": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "facade_0": {
+          "iou": null,
+          "dice": null,
+          "precision": null,
+          "recall": null
+        },
+        "facade_3": {
+          "iou": 0.58027,
+          "dice": 0.734393,
+          "precision": 0.58027,
+          "recall": 1.0
+        },
+        "fence_4": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "non-building-infrastructure_5": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "shop_6": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "street_7": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "traffic-infrastructure_8": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "vegetation_9": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "window_10": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        }
+      }
+    },
+    {
+      "dataset": "facade",
+      "architecture": "residual_unet",
+      "variant": "Corrected facade labels",
+      "split": "validation",
+      "samples": 108,
+      "training_samples": 128,
+      "training_sample_cap": null,
+      "epochs": 2,
+      "image_size": 128,
+      "mean_iou": 0.0567,
+      "mean_dice": 0.0731,
+      "precision": 0.067865,
+      "recall": 0.086354,
+      "size_bytes": 1983095,
+      "parameter_count": 488108,
+      "device": "cpu",
+      "latency_ms": 25.9392,
+      "latency_forwards": 25,
+      "latency_cpu_threads": 4,
+      "checkpoint": "facade_residual_unet.pt",
+      "run_id": "f356cb7f496b4080b5395af64046f494",
+      "experiment_id": "678082528266432944",
+      "train_run_id": "abc7a4971b6f453f9a66be389a8e293f",
+      "source": "Read-only PyTorch evaluation of the existing checkpoint",
+      "note": "Re-evaluation verified against the existing MLflow run.",
+      "per_class": {
+        "balcony-fence_1": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "car_2": {
+          "iou": 0.006264,
+          "dice": 0.012449,
+          "precision": 0.059823,
+          "recall": 0.006948
+        },
+        "facade_0": {
+          "iou": null,
+          "dice": null,
+          "precision": null,
+          "recall": null
+        },
+        "facade_3": {
+          "iou": 0.560736,
+          "dice": 0.718553,
+          "precision": 0.618828,
+          "recall": 0.856594
+        },
+        "fence_4": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "non-building-infrastructure_5": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "shop_6": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "street_7": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "traffic-infrastructure_8": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "vegetation_9": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "window_10": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        }
+      }
+    },
+    {
+      "dataset": "facade",
+      "architecture": "tiny_unet",
+      "variant": "Matched budget",
+      "split": "validation",
+      "samples": 108,
+      "training_samples": 256,
+      "training_sample_cap": 256,
+      "epochs": 5,
+      "image_size": 128,
+      "mean_iou": 0.058203,
+      "mean_dice": 0.07358,
+      "precision": 0.060345,
+      "recall": 0.094251,
+      "size_bytes": 110585,
+      "parameter_count": 25868,
+      "device": "cpu",
+      "latency_ms": 8.23965,
+      "latency_forwards": 20,
+      "latency_cpu_threads": 4,
+      "checkpoint": "facade_tiny_unet.pt",
+      "run_id": "4b10d202c6604e97a4ad27129be3013a",
+      "experiment_id": "220164750230908244",
+      "train_run_id": "9acb611e304f4de7960ade32a5541cc7",
+      "source": "Read-only PyTorch evaluation of the existing checkpoint",
+      "note": "Seeded comparison protocol.",
+      "per_class": {
+        "balcony-fence_1": {
+          "iou": 0,
+          "dice": 0,
+          "precision": 0,
+          "recall": 0
+        },
+        "car_2": {
+          "iou": 0,
+          "dice": 0,
+          "precision": 0,
+          "recall": 0
+        },
+        "facade_0": {
+          "iou": null,
+          "dice": null,
+          "precision": null,
+          "recall": null
+        },
+        "facade_3": {
+          "iou": 0.582026,
+          "dice": 0.735798,
+          "precision": 0.603449,
+          "recall": 0.94251
+        },
+        "fence_4": {
+          "iou": 0,
+          "dice": 0,
+          "precision": 0,
+          "recall": 0
+        },
+        "non-building-infrastructure_5": {
+          "iou": 0,
+          "dice": 0,
+          "precision": 0,
+          "recall": 0
+        },
+        "shop_6": {
+          "iou": 0,
+          "dice": 0,
+          "precision": 0,
+          "recall": 0
+        },
+        "street_7": {
+          "iou": 0,
+          "dice": 0,
+          "precision": 0,
+          "recall": 0
+        },
+        "traffic-infrastructure_8": {
+          "iou": 0,
+          "dice": 0,
+          "precision": 0,
+          "recall": 0
+        },
+        "vegetation_9": {
+          "iou": 0,
+          "dice": 0,
+          "precision": 0,
+          "recall": 0
+        },
+        "window_10": {
+          "iou": 0,
+          "dice": 0,
+          "precision": 0,
+          "recall": 0
+        }
+      }
+    },
+    {
+      "dataset": "facade",
+      "architecture": "residual_unet",
+      "variant": "Matched budget",
+      "split": "validation",
+      "samples": 108,
+      "training_samples": 256,
+      "training_sample_cap": 256,
+      "epochs": 5,
+      "image_size": 128,
+      "mean_iou": 0.081347,
+      "mean_dice": 0.117325,
+      "precision": 0.161074,
+      "recall": 0.168292,
+      "size_bytes": 1983287,
+      "parameter_count": 488108,
+      "device": "cpu",
+      "latency_ms": 45.1336,
+      "latency_forwards": 20,
+      "latency_cpu_threads": 4,
+      "checkpoint": "facade_residual_unet.pt",
+      "run_id": "a6eac2475d87487b823b5a92d9b05cad",
+      "experiment_id": "678082528266432944",
+      "train_run_id": "0c014e2874a94587ab300b6f42644f70",
+      "source": "Read-only PyTorch evaluation of the existing checkpoint",
+      "note": "Seeded comparison protocol.",
+      "per_class": {
+        "balcony-fence_1": {
+          "iou": 0,
+          "dice": 0,
+          "precision": 0,
+          "recall": 0
+        },
+        "car_2": {
+          "iou": 0.07693,
+          "dice": 0.142868,
+          "precision": 0.081864,
+          "recall": 0.560699
+        },
+        "facade_0": {
+          "iou": null,
+          "dice": null,
+          "precision": null,
+          "recall": null
+        },
+        "facade_3": {
+          "iou": 0.580562,
+          "dice": 0.734627,
+          "precision": 0.66056,
+          "recall": 0.827402
+        },
+        "fence_4": {
+          "iou": 0,
+          "dice": 0,
+          "precision": 0,
+          "recall": 0
+        },
+        "non-building-infrastructure_5": {
+          "iou": 0.023411,
+          "dice": 0.045751,
+          "precision": 0.036384,
+          "recall": 0.061615
+        },
+        "shop_6": {
+          "iou": 0.070545,
+          "dice": 0.131793,
+          "precision": 0.10994,
+          "recall": 0.164488
+        },
+        "street_7": {
+          "iou": 0.006966,
+          "dice": 0.013836,
+          "precision": 0.382792,
+          "recall": 0.007045
+        },
+        "traffic-infrastructure_8": {
+          "iou": 0,
+          "dice": 0,
+          "precision": 0,
+          "recall": 0
+        },
+        "vegetation_9": {
+          "iou": 0.055059,
+          "dice": 0.104372,
+          "precision": 0.339203,
+          "recall": 0.061674
+        },
+        "window_10": {
+          "iou": 0,
+          "dice": 0,
+          "precision": 0,
+          "recall": 0
+        }
+      }
+    },
+    {
+      "dataset": "corrosion",
+      "architecture": "tiny_unet",
+      "variant": "Tiny comparison",
+      "split": "validation",
+      "samples": 44,
+      "training_samples": 128,
+      "training_sample_cap": null,
+      "epochs": 2,
+      "image_size": 128,
+      "mean_iou": 0.006317,
+      "mean_dice": 0.012554,
+      "precision": 0.120688,
+      "recall": 0.006621,
+      "size_bytes": 110061,
+      "parameter_count": 25732,
+      "device": "cpu",
+      "latency_ms": 6.7835,
+      "latency_forwards": 25,
+      "latency_cpu_threads": 4,
+      "checkpoint": "corrosion_tiny_unet_comparison.pt",
+      "run_id": "445f9bab07bd4c14bcef7ce01f6cc5f5",
+      "experiment_id": "891894195469520201",
+      "train_run_id": "938465ad81214c898acc89e4620f6f3a",
+      "source": "Read-only PyTorch evaluation of the existing checkpoint",
+      "note": "Re-evaluation verified against the existing MLflow run.",
+      "per_class": {
+        "2_Fair_Steel_Corrosion": {
+          "iou": 0.006317,
+          "dice": 0.012554,
+          "precision": 0.120688,
+          "recall": 0.006621
+        },
+        "3_Poor_Steel_Corrosion": {
+          "iou": null,
+          "dice": null,
+          "precision": null,
+          "recall": null
+        },
+        "4_Severe_Steel_Corrosion": {
+          "iou": null,
+          "dice": null,
+          "precision": null,
+          "recall": null
+        }
+      }
+    },
+    {
+      "dataset": "corrosion",
+      "architecture": "residual_unet",
+      "variant": "Residual comparison",
+      "split": "validation",
+      "samples": 44,
+      "training_samples": 128,
+      "training_sample_cap": null,
+      "epochs": 2,
+      "image_size": 128,
+      "mean_iou": 0.350184,
+      "mean_dice": 0.518721,
+      "precision": 0.385967,
+      "recall": 0.790672,
+      "size_bytes": 1982110,
+      "parameter_count": 487844,
+      "device": "cpu",
+      "latency_ms": 26.3984,
+      "latency_forwards": 25,
+      "latency_cpu_threads": 4,
+      "checkpoint": "corrosion_residual_unet.pt",
+      "run_id": "f602e0740f73445aaaf588d28d3c2dc2",
+      "experiment_id": "581545520984639869",
+      "train_run_id": "75184eb51bce405c842ad1dfd1db045b",
+      "source": "Read-only PyTorch evaluation of the existing checkpoint",
+      "note": "Re-evaluation verified against the existing MLflow run.",
+      "per_class": {
+        "2_Fair_Steel_Corrosion": {
+          "iou": 0.350184,
+          "dice": 0.518721,
+          "precision": 0.385967,
+          "recall": 0.790672
+        },
+        "3_Poor_Steel_Corrosion": {
+          "iou": null,
+          "dice": null,
+          "precision": null,
+          "recall": null
+        },
+        "4_Severe_Steel_Corrosion": {
+          "iou": null,
+          "dice": null,
+          "precision": null,
+          "recall": null
+        }
+      }
+    },
+    {
+      "dataset": "corrosion",
+      "architecture": "tiny_unet",
+      "variant": "Matched budget",
+      "split": "validation",
+      "samples": 44,
+      "training_samples": 256,
+      "training_sample_cap": 256,
+      "epochs": 5,
+      "image_size": 128,
+      "mean_iou": 0.328824,
+      "mean_dice": 0.49491,
+      "precision": 0.357404,
+      "recall": 0.804383,
+      "size_bytes": 110011,
+      "parameter_count": 25732,
+      "device": "cpu",
+      "latency_ms": 36.37285,
+      "latency_forwards": 20,
+      "latency_cpu_threads": 4,
+      "checkpoint": "corrosion_tiny_unet.pt",
+      "run_id": "30acf8a761694f87ac50095533ac4f69",
+      "experiment_id": "891894195469520201",
+      "train_run_id": "0a986c8d0faa4d78b10de1693ef94d14",
+      "source": "Read-only PyTorch evaluation of the existing checkpoint",
+      "note": "Seeded comparison protocol.",
+      "per_class": {
+        "2_Fair_Steel_Corrosion": {
+          "iou": 0.328824,
+          "dice": 0.49491,
+          "precision": 0.357404,
+          "recall": 0.804383
+        },
+        "3_Poor_Steel_Corrosion": {
+          "iou": null,
+          "dice": null,
+          "precision": null,
+          "recall": null
+        },
+        "4_Severe_Steel_Corrosion": {
+          "iou": null,
+          "dice": null,
+          "precision": null,
+          "recall": null
+        }
+      }
+    },
+    {
+      "dataset": "corrosion",
+      "architecture": "tiny_unet",
+      "variant": "Weighted serving checkpoint",
+      "split": "validation",
+      "samples": 44,
+      "training_samples": 396,
+      "training_sample_cap": 512,
+      "epochs": 5,
+      "image_size": 128,
+      "mean_iou": 0.368003,
+      "mean_dice": 0.538015,
+      "precision": 0.47703,
+      "recall": 0.616878,
+      "size_bytes": 110017,
+      "parameter_count": 25732,
+      "device": "cpu",
+      "latency_ms": 5.5585,
+      "latency_forwards": 25,
+      "latency_cpu_threads": 4,
+      "checkpoint": "corrosion_tiny_unet_weighted.pt",
+      "run_id": "c1191a32906146e294fc802a8731af5d",
+      "experiment_id": "891894195469520201",
+      "train_run_id": "bf94ae0702a34345b5869988fcfd4fa8",
+      "source": "Read-only PyTorch evaluation of the existing checkpoint",
+      "note": "Re-evaluation verified against the existing MLflow run.",
+      "per_class": {
+        "2_Fair_Steel_Corrosion": {
+          "iou": 0.368003,
+          "dice": 0.538015,
+          "precision": 0.47703,
+          "recall": 0.616878
+        },
+        "3_Poor_Steel_Corrosion": {
+          "iou": null,
+          "dice": null,
+          "precision": null,
+          "recall": null
+        },
+        "4_Severe_Steel_Corrosion": {
+          "iou": null,
+          "dice": null,
+          "precision": null,
+          "recall": null
+        }
+      }
+    },
+    {
+      "dataset": "corrosion",
+      "architecture": "residual_unet",
+      "variant": "Matched budget",
+      "split": "validation",
+      "samples": 44,
+      "training_samples": 256,
+      "training_sample_cap": 256,
+      "epochs": 5,
+      "image_size": 128,
+      "mean_iou": 0.457534,
+      "mean_dice": 0.627819,
+      "precision": 0.691449,
+      "recall": 0.574914,
+      "size_bytes": 1982430,
+      "parameter_count": 487844,
+      "device": "cpu",
+      "latency_ms": 71.6901,
+      "latency_forwards": 20,
+      "latency_cpu_threads": 4,
+      "checkpoint": "corrosion_residual_unet.pt",
+      "run_id": "2a84d297a7fb4fe3ad40ee9be827a05f",
+      "experiment_id": "581545520984639869",
+      "train_run_id": "eccda2bad5b34bb0be8b5f74787ae9d7",
+      "source": "Read-only PyTorch evaluation of the existing checkpoint",
+      "note": "Seeded comparison protocol.",
+      "per_class": {
+        "2_Fair_Steel_Corrosion": {
+          "iou": 0.457534,
+          "dice": 0.627819,
+          "precision": 0.691449,
+          "recall": 0.574914
+        },
+        "3_Poor_Steel_Corrosion": {
+          "iou": null,
+          "dice": null,
+          "precision": null,
+          "recall": null
+        },
+        "4_Severe_Steel_Corrosion": {
+          "iou": null,
+          "dice": null,
+          "precision": null,
+          "recall": null
+        }
+      }
+    },
+    {
+      "dataset": "floodnet",
+      "architecture": "tiny_unet",
+      "variant": "Tiny comparison",
+      "split": "validation",
+      "samples": 64,
+      "training_samples": 64,
+      "training_sample_cap": null,
+      "epochs": 1,
+      "image_size": 128,
+      "mean_iou": 0.068282,
+      "mean_dice": 0.088319,
+      "precision": 0.068282,
+      "recall": 0.125,
+      "size_bytes": 110245,
+      "parameter_count": 25834,
+      "device": "cpu",
+      "latency_ms": 4.9982,
+      "latency_forwards": 25,
+      "latency_cpu_threads": 4,
+      "checkpoint": "floodnet_tiny_unet.pt",
+      "run_id": "8f31ed99e4774587bd9ad4963ec34678",
+      "experiment_id": "584277861996413957",
+      "train_run_id": "d03c685aff7e4a7d8298eebff6f75e08",
+      "source": "Read-only PyTorch evaluation of the existing checkpoint",
+      "note": "Re-evaluation verified against the existing MLflow run.",
+      "per_class": {
+        "building-flooded": {
+          "iou": null,
+          "dice": null,
+          "precision": null,
+          "recall": null
+        },
+        "building-non-flooded": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "grass": {
+          "iou": 0.546255,
+          "dice": 0.706552,
+          "precision": 0.546256,
+          "recall": 0.999998
+        },
+        "pool": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "road-flooded": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "road-non-flooded": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "tree": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "vehicle": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "water": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        }
+      }
+    },
+    {
+      "dataset": "floodnet",
+      "architecture": "residual_unet",
+      "variant": "Residual comparison",
+      "split": "validation",
+      "samples": 64,
+      "training_samples": 64,
+      "training_sample_cap": null,
+      "epochs": 1,
+      "image_size": 128,
+      "mean_iou": 0.069069,
+      "mean_dice": 0.089783,
+      "precision": 0.090277,
+      "recall": 0.125637,
+      "size_bytes": 1982929,
+      "parameter_count": 488042,
+      "device": "cpu",
+      "latency_ms": 26.8963,
+      "latency_forwards": 25,
+      "latency_cpu_threads": 4,
+      "checkpoint": "floodnet_residual_unet.pt",
+      "run_id": "5ae0a04ef2134b21828b09ca4e1d497e",
+      "experiment_id": "553996824854804131",
+      "train_run_id": "152647cbd08a47dcb22f0050612e41ed",
+      "source": "Read-only PyTorch evaluation of the existing checkpoint",
+      "note": "Re-evaluation verified against the existing MLflow run.",
+      "per_class": {
+        "building-flooded": {
+          "iou": null,
+          "dice": null,
+          "precision": null,
+          "recall": null
+        },
+        "building-non-flooded": {
+          "iou": 0.005389,
+          "dice": 0.01072,
+          "precision": 0.15655,
+          "recall": 0.00555
+        },
+        "grass": {
+          "iou": 0.546966,
+          "dice": 0.707147,
+          "precision": 0.547164,
+          "recall": 0.999342
+        },
+        "pool": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "road-flooded": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "road-non-flooded": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "tree": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "vehicle": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "water": {
+          "iou": 0.000199,
+          "dice": 0.000398,
+          "precision": 0.018503,
+          "recall": 0.000201
+        }
+      }
+    },
+    {
+      "dataset": "floodnet",
+      "architecture": "tiny_unet",
+      "variant": "Matched budget",
+      "split": "validation",
+      "samples": 128,
+      "training_samples": 256,
+      "training_sample_cap": 256,
+      "epochs": 5,
+      "image_size": 128,
+      "mean_iou": 0.080839,
+      "mean_dice": 0.107254,
+      "precision": 0.145953,
+      "recall": 0.189366,
+      "size_bytes": 110437,
+      "parameter_count": 25834,
+      "device": "cpu",
+      "latency_ms": 14.8138,
+      "latency_forwards": 20,
+      "latency_cpu_threads": 4,
+      "checkpoint": "floodnet_tiny_unet.pt",
+      "run_id": "f6de024ac9824fe586dcc2c700f8c3bc",
+      "experiment_id": "584277861996413957",
+      "train_run_id": "2dafa7f9d8424300804365a3a893ba43",
+      "source": "Read-only PyTorch evaluation of the existing checkpoint",
+      "note": "Seeded comparison protocol.",
+      "per_class": {
+        "building-flooded": {
+          "iou": 0,
+          "dice": 0,
+          "precision": 0,
+          "recall": 0
+        },
+        "building-non-flooded": {
+          "iou": 0.081907,
+          "dice": 0.151412,
+          "precision": 0.134047,
+          "recall": 0.173947
+        },
+        "grass": {
+          "iou": 0.621915,
+          "dice": 0.76689,
+          "precision": 0.636512,
+          "recall": 0.964438
+        },
+        "pool": {
+          "iou": 0.012468,
+          "dice": 0.024629,
+          "precision": 0.012595,
+          "recall": 0.552828
+        },
+        "road-flooded": {
+          "iou": 0,
+          "dice": 0,
+          "precision": 0,
+          "recall": 0
+        },
+        "road-non-flooded": {
+          "iou": 0.000115,
+          "dice": 0.000229,
+          "precision": 0.454545,
+          "recall": 0.000115
+        },
+        "tree": {
+          "iou": 0.008668,
+          "dice": 0.017186,
+          "precision": 0.060724,
+          "recall": 0.01001
+        },
+        "vehicle": {
+          "iou": 0.002477,
+          "dice": 0.004941,
+          "precision": 0.015152,
+          "recall": 0.002952
+        },
+        "water": {
+          "iou": 0,
+          "dice": 0,
+          "precision": 0,
+          "recall": 0
+        }
+      }
+    },
+    {
+      "dataset": "floodnet",
+      "architecture": "residual_unet",
+      "variant": "Matched budget",
+      "split": "validation",
+      "samples": 128,
+      "training_samples": 256,
+      "training_sample_cap": 256,
+      "epochs": 5,
+      "image_size": 128,
+      "mean_iou": 0.351204,
+      "mean_dice": 0.490573,
+      "precision": 0.497489,
+      "recall": 0.589712,
+      "size_bytes": 1983185,
+      "parameter_count": 488042,
+      "device": "cpu",
+      "latency_ms": 59.85465,
+      "latency_forwards": 20,
+      "latency_cpu_threads": 4,
+      "checkpoint": "floodnet_residual_unet.pt",
+      "run_id": "181ad38509874490bdf63236a0a5b44c",
+      "experiment_id": "553996824854804131",
+      "train_run_id": "b80522e537f244ef92986fb9ca22d99d",
+      "source": "Read-only PyTorch evaluation of the existing checkpoint",
+      "note": "Seeded comparison protocol.",
+      "per_class": {
+        "building-flooded": {
+          "iou": 0.242043,
+          "dice": 0.38975,
+          "precision": 0.2555,
+          "recall": 0.821294
+        },
+        "building-non-flooded": {
+          "iou": 0.359948,
+          "dice": 0.529355,
+          "precision": 0.623203,
+          "recall": 0.460073
+        },
+        "grass": {
+          "iou": 0.71238,
+          "dice": 0.832035,
+          "precision": 0.800287,
+          "recall": 0.866407
+        },
+        "pool": {
+          "iou": 0.269831,
+          "dice": 0.424987,
+          "precision": 0.343103,
+          "recall": 0.558205
+        },
+        "road-flooded": {
+          "iou": 0.106419,
+          "dice": 0.192367,
+          "precision": 0.269047,
+          "recall": 0.149701
+        },
+        "road-non-flooded": {
+          "iou": 0.51796,
+          "dice": 0.682442,
+          "precision": 0.750995,
+          "recall": 0.625358
+        },
+        "tree": {
+          "iou": 0.456591,
+          "dice": 0.626931,
+          "precision": 0.725444,
+          "recall": 0.551975
+        },
+        "vehicle": {
+          "iou": 0.082693,
+          "dice": 0.152754,
+          "precision": 0.085371,
+          "recall": 0.724969
+        },
+        "water": {
+          "iou": 0.412968,
+          "dice": 0.58454,
+          "precision": 0.624451,
+          "recall": 0.549424
+        }
+      }
+    },
+    {
+      "dataset": "walls",
+      "architecture": "residual_unet",
+      "variant": "Matched budget",
+      "split": "test",
+      "samples": 150,
+      "training_samples": 256,
+      "training_sample_cap": 256,
+      "epochs": 5,
+      "image_size": 128,
+      "mean_iou": 0.096165,
+      "mean_dice": 0.169842,
+      "precision": 0.25185,
+      "recall": 0.215035,
+      "size_bytes": 1982250,
+      "parameter_count": 487910,
+      "device": "cpu",
+      "latency_ms": null,
+      "latency_forwards": 0,
+      "latency_cpu_threads": null,
+      "checkpoint": "walls_residual_unet.pt",
+      "run_id": "48eef8bce5b34b82a2c1eef44cca5eed",
+      "experiment_id": "619894638133244939",
+      "train_run_id": "09e1354824ee4ae99fdb7f8daeffb8af",
+      "source": "Read-only PyTorch evaluation of the existing checkpoint",
+      "note": "Seeded comparison protocol.",
+      "per_class": {
+        "crack": {
+          "iou": 0.181236,
+          "dice": 0.306859,
+          "precision": 0.37273,
+          "recall": 0.260774
+        },
+        "mold": {
+          "iou": 0.06297,
+          "dice": 0.118479,
+          "precision": 0.06775,
+          "recall": 0.471613
+        },
+        "peeling_paint": {
+          "iou": 0.089246,
+          "dice": 0.163867,
+          "precision": 0.188435,
+          "recall": 0.144967
+        },
+        "stairstep_crack": {
+          "iou": 0.140571,
+          "dice": 0.246492,
+          "precision": 0.347762,
+          "recall": 0.190901
+        },
+        "water_seepage": {
+          "iou": 0.006803,
+          "dice": 0.013514,
+          "precision": 0.282573,
+          "recall": 0.006923
+        }
+      }
+    },
+    {
+      "dataset": "facade",
+      "architecture": "tiny_unet",
+      "variant": "Corrected facade labels",
+      "split": "test",
+      "samples": 83,
+      "training_samples": 128,
+      "training_sample_cap": null,
+      "epochs": 2,
+      "image_size": 128,
+      "mean_iou": 0.054122,
+      "mean_dice": 0.070233,
+      "precision": 0.054122,
+      "recall": 0.1,
+      "size_bytes": 110719,
+      "parameter_count": 25868,
+      "device": "cpu",
+      "latency_ms": null,
+      "latency_forwards": 0,
+      "latency_cpu_threads": null,
+      "checkpoint": "facade_tiny_unet_weighted.pt",
+      "run_id": null,
+      "experiment_id": null,
+      "train_run_id": "0f4f39e809ac4d61bb86793952d7078f",
+      "source": "Read-only PyTorch evaluation of the existing checkpoint",
+      "note": "Checkpoint selected by measured validation IoU before held-out test evaluation.",
+      "per_class": {
+        "balcony-fence_1": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "car_2": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "facade_0": {
+          "iou": null,
+          "dice": null,
+          "precision": null,
+          "recall": null
+        },
+        "facade_3": {
+          "iou": 0.541221,
+          "dice": 0.702327,
+          "precision": 0.541221,
+          "recall": 1.0
+        },
+        "fence_4": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "non-building-infrastructure_5": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "shop_6": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "street_7": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "traffic-infrastructure_8": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "vegetation_9": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "window_10": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        }
+      }
+    },
+    {
+      "dataset": "facade",
+      "architecture": "residual_unet",
+      "variant": "Matched budget",
+      "split": "test",
+      "samples": 83,
+      "training_samples": 256,
+      "training_sample_cap": 256,
+      "epochs": 5,
+      "image_size": 128,
+      "mean_iou": 0.073262,
+      "mean_dice": 0.105848,
+      "precision": 0.142762,
+      "recall": 0.14807,
+      "size_bytes": 1983287,
+      "parameter_count": 488108,
+      "device": "cpu",
+      "latency_ms": null,
+      "latency_forwards": 0,
+      "latency_cpu_threads": null,
+      "checkpoint": "facade_residual_unet.pt",
+      "run_id": "e41d0005f0fb40db972400f2ea84bb85",
+      "experiment_id": "678082528266432944",
+      "train_run_id": "0c014e2874a94587ab300b6f42644f70",
+      "source": "Read-only PyTorch evaluation of the existing checkpoint",
+      "note": "Seeded comparison protocol.",
+      "per_class": {
+        "balcony-fence_1": {
+          "iou": 0,
+          "dice": 0,
+          "precision": 0,
+          "recall": 0
+        },
+        "car_2": {
+          "iou": 0.05443,
+          "dice": 0.10324,
+          "precision": 0.058459,
+          "recall": 0.441239
+        },
+        "facade_0": {
+          "iou": null,
+          "dice": null,
+          "precision": null,
+          "recall": null
+        },
+        "facade_3": {
+          "iou": 0.549132,
+          "dice": 0.708955,
+          "precision": 0.621522,
+          "recall": 0.825013
+        },
+        "fence_4": {
+          "iou": 0,
+          "dice": 0,
+          "precision": 0,
+          "recall": 0
+        },
+        "non-building-infrastructure_5": {
+          "iou": 0.019167,
+          "dice": 0.037612,
+          "precision": 0.028671,
+          "recall": 0.054659
+        },
+        "shop_6": {
+          "iou": 0.043011,
+          "dice": 0.082474,
+          "precision": 0.083007,
+          "recall": 0.081949
+        },
+        "street_7": {
+          "iou": 0.003565,
+          "dice": 0.007105,
+          "precision": 0.33524,
+          "recall": 0.003591
+        },
+        "traffic-infrastructure_8": {
+          "iou": 0,
+          "dice": 0,
+          "precision": 0,
+          "recall": 0
+        },
+        "vegetation_9": {
+          "iou": 0.063318,
+          "dice": 0.119095,
+          "precision": 0.300722,
+          "recall": 0.07425
+        },
+        "window_10": {
+          "iou": 0,
+          "dice": 0,
+          "precision": 0,
+          "recall": 0
+        }
+      }
+    },
+    {
+      "dataset": "floodnet",
+      "architecture": "residual_unet",
+      "variant": "Residual comparison",
+      "split": "test",
+      "samples": 448,
+      "training_samples": 64,
+      "training_sample_cap": null,
+      "epochs": 1,
+      "image_size": 128,
+      "mean_iou": 0.064729,
+      "mean_dice": 0.085016,
+      "precision": 0.232917,
+      "recall": 0.113912,
+      "size_bytes": 1982929,
+      "parameter_count": 488042,
+      "device": "cpu",
+      "latency_ms": null,
+      "latency_forwards": 0,
+      "latency_cpu_threads": null,
+      "checkpoint": "floodnet_residual_unet.pt",
+      "run_id": null,
+      "experiment_id": null,
+      "train_run_id": "152647cbd08a47dcb22f0050612e41ed",
+      "source": "Read-only PyTorch evaluation of the existing checkpoint",
+      "note": "Checkpoint selected by measured validation IoU before held-out test evaluation.",
+      "per_class": {
+        "building-flooded": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "building-non-flooded": {
+          "iou": 0.024202,
+          "dice": 0.047261,
+          "precision": 0.441131,
+          "recall": 0.024968
+        },
+        "grass": {
+          "iou": 0.557258,
+          "dice": 0.715691,
+          "precision": 0.557526,
+          "recall": 0.999136
+        },
+        "pool": {
+          "iou": 0.000732,
+          "dice": 0.001463,
+          "precision": 1.0,
+          "recall": 0.000732
+        },
+        "road-flooded": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "road-non-flooded": {
+          "iou": 8.1e-05,
+          "dice": 0.000163,
+          "precision": 0.059308,
+          "recall": 8.1e-05
+        },
+        "tree": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "vehicle": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "water": {
+          "iou": 0.000285,
+          "dice": 0.00057,
+          "precision": 0.038292,
+          "recall": 0.000287
+        }
+      }
+    },
+    {
+      "dataset": "floodnet",
+      "architecture": "residual_unet",
+      "variant": "Matched budget",
+      "split": "test",
+      "samples": 448,
+      "training_samples": 256,
+      "training_sample_cap": 256,
+      "epochs": 5,
+      "image_size": 128,
+      "mean_iou": 0.318537,
+      "mean_dice": 0.451978,
+      "precision": 0.460011,
+      "recall": 0.545719,
+      "size_bytes": 1983185,
+      "parameter_count": 488042,
+      "device": "cpu",
+      "latency_ms": null,
+      "latency_forwards": 0,
+      "latency_cpu_threads": null,
+      "checkpoint": "floodnet_residual_unet.pt",
+      "run_id": "78bdf5d0529f4c8aac0f9a1aed878be3",
+      "experiment_id": "553996824854804131",
+      "train_run_id": "b80522e537f244ef92986fb9ca22d99d",
+      "source": "Read-only PyTorch evaluation of the existing checkpoint",
+      "note": "Seeded comparison protocol.",
+      "per_class": {
+        "building-flooded": {
+          "iou": 0.192346,
+          "dice": 0.322634,
+          "precision": 0.209871,
+          "recall": 0.697286
+        },
+        "building-non-flooded": {
+          "iou": 0.314443,
+          "dice": 0.478443,
+          "precision": 0.583032,
+          "recall": 0.40567
+        },
+        "grass": {
+          "iou": 0.693606,
+          "dice": 0.819088,
+          "precision": 0.789691,
+          "recall": 0.850758
+        },
+        "pool": {
+          "iou": 0.205601,
+          "dice": 0.341077,
+          "precision": 0.264403,
+          "recall": 0.480384
+        },
+        "road-flooded": {
+          "iou": 0.100761,
+          "dice": 0.183076,
+          "precision": 0.23702,
+          "recall": 0.149134
+        },
+        "road-non-flooded": {
+          "iou": 0.47779,
+          "dice": 0.646628,
+          "precision": 0.72273,
+          "recall": 0.585026
+        },
+        "tree": {
+          "iou": 0.426392,
+          "dice": 0.597861,
+          "precision": 0.694063,
+          "recall": 0.525081
+        },
+        "vehicle": {
+          "iou": 0.058104,
+          "dice": 0.109826,
+          "precision": 0.059906,
+          "recall": 0.658832
+        },
+        "water": {
+          "iou": 0.397787,
+          "dice": 0.569167,
+          "precision": 0.579383,
+          "recall": 0.559304
+        }
+      }
+    }
+  ],
+  "notes": [
+    "Validation pilots used the first labeled validation records up to the stated limit.",
+    "The weighted corrosion serving run used 396 actual training images over five epochs with a cap of 512. Its budget differs from the 128-image pilots.",
+    "IoU, Dice, precision and recall are macro averages over foreground classes present in the truth or prediction. Undefined class denominators count as zero for an active class. Classes absent from both sides have no score.",
+    "Latency is a fixed-input CPU forward-pass median, without upload, preprocessing, overlay generation or browser time. It depends on the machine and run.",
+    "Held-out results are shown only for labeled splits that were evaluated. For each dataset, the checkpoint was selected by validation IoU before measuring test results."
+  ],
+  "benchmark": {
+    "dataset": "corrosion",
+    "architecture": "tiny_unet",
+    "runtime": "Windows AMD64, 1 CPU thread per runtime",
+    "image_size": 128,
+    "warmup_runs": 5,
+    "timed_runs": 30,
+    "pytorch_version": "2.15.0+cpu",
+    "onnxruntime_version": "1.32.0",
+    "pytorch_ms": 12.5515,
+    "onnx_ms": 7.2952,
+    "pixel_class_agreement": 1.0,
+    "largest_logit_difference": 3.337860107421875e-06,
+    "input": "Seeded random input, batch size 1, forward pass only"
+  },
+  "cross_validation": {
+    "method": "Seeded label-stratified folds of a 128-image source-training subset",
+    "rows": [
+      {
+        "samples": 43,
+        "training_samples": 85,
+        "mean_iou": 0.168281,
+        "mean_dice": 0.288083,
+        "run_id": "d80b3c391a75431c861e066c05e53691",
+        "train_run_id": "a07c733a158e452385a56f942422822f"
+      },
+      {
+        "samples": 43,
+        "training_samples": 85,
+        "mean_iou": 0.15271,
+        "mean_dice": 0.264959,
+        "run_id": "cb09a83e95b94e43a51611ebb937b773",
+        "train_run_id": "b9fe114954cf46a2a941b43cd55fced7"
+      },
+      {
+        "samples": 42,
+        "training_samples": 86,
+        "mean_iou": 0.174713,
+        "mean_dice": 0.297456,
+        "run_id": "eb295d791c674622814922762413f84b",
+        "train_run_id": "cbb6213afdbd44d1ac468fe1ca767d7b"
+      }
+    ],
+    "mean": {
+      "mean_iou": 0.16523466666666667,
+      "mean_dice": 0.2834993333333333
+    },
+    "sample_std": {
+      "mean_iou": 0.011313404100151872,
+      "mean_dice": 0.016726363990220146
+    }
+  },
+  "detection": {
+    "task": "box detection",
+    "checkpoint": "artifacts\\wall_detection\\walls_yolo11n.pt",
+    "images": {
+      "train": 256,
+      "val": 141,
+      "test": 150
+    },
+    "validation": {
+      "validation_precision": 0.00187018701870187,
+      "validation_recall": 0.07555555555555556,
+      "validation_map50": 0.0013023078212115757,
+      "validation_map50_95": 0.00046161813097794795
+    },
+    "test": {
+      "precision": 0.0018139414356050788,
+      "recall": 0.08641975308641975,
+      "map50": 0.0016328681096403335,
+      "map50_95": 0.0007696859134557944,
+      "inference_ms_per_image": 36.42707399985132
+    },
+    "device": "cpu",
+    "epochs": 4,
+    "image_size": 192,
+    "parameter_count": 2590815,
+    "test_run_id": "e2db984ab6194108ac419f9c776e5440"
+  },
+  "registry": {
+    "dacl10k": [
+      {
+        "dataset": "dacl10k",
+        "architecture": "tiny_unet",
+        "checkpoint": "dacl10k_tiny_unet.pt",
+        "checkpoint_sha256": "a2aba9546d095abd41bfc3fb8f06f62ae1077cf4272edf8674acd00ee879021c",
+        "runtime": "Windows AMD64, 1 CPU thread per runtime",
+        "image_size": 128,
+        "warmup_runs": 5,
+        "timed_runs": 30,
+        "pytorch_version": "2.15.0+cpu",
+        "onnxruntime_version": "1.32.0",
+        "pytorch_ms": 19.3614,
+        "onnx_ms": 10.2996,
+        "pixel_class_agreement": 1.0,
+        "largest_logit_difference": 1.1920928955078125e-06,
+        "input": "Seeded random input, batch size 1, forward pass only",
+        "model_name": "urban-skin-dacl10k",
+        "version": 1,
+        "onnx": "artifacts\\pipeline\\comparison\\dacl10k\\exports\\dacl10k_tiny_unet-a2aba9546d09.onnx",
+        "validation_run": "101f40c03357408fba025d43a7715a20"
+      },
+      {
+        "dataset": "dacl10k",
+        "architecture": "residual_unet",
+        "checkpoint": "dacl10k_residual_unet.pt",
+        "checkpoint_sha256": "881e1d2dbd8205f3c29b450c85eac59a88ac3d4d7eb407e993a95dbd72a6777c",
+        "runtime": "Windows AMD64, 1 CPU thread per runtime",
+        "image_size": 128,
+        "warmup_runs": 5,
+        "timed_runs": 30,
+        "pytorch_version": "2.15.0+cpu",
+        "onnxruntime_version": "1.32.0",
+        "pytorch_ms": 104.1083,
+        "onnx_ms": 53.3599,
+        "pixel_class_agreement": 1.0,
+        "largest_logit_difference": 5.7220458984375e-06,
+        "input": "Seeded random input, batch size 1, forward pass only",
+        "model_name": "urban-skin-dacl10k",
+        "version": 2,
+        "onnx": "artifacts\\pipeline\\comparison\\dacl10k\\exports\\dacl10k_residual_unet-881e1d2dbd82.onnx",
+        "validation_run": "50d9c4c290ea4333a52ee0ee60e71aeb"
+      }
+    ],
+    "walls": [
+      {
+        "dataset": "walls",
+        "architecture": "tiny_unet",
+        "checkpoint": "walls_tiny_unet.pt",
+        "checkpoint_sha256": "5ff6a6249558b283ce65117e674b50b9db06321a1de64f4e5262bd8a4e925010",
+        "runtime": "Windows AMD64, 1 CPU thread per runtime",
+        "image_size": 128,
+        "warmup_runs": 5,
+        "timed_runs": 30,
+        "pytorch_version": "2.15.0+cpu",
+        "onnxruntime_version": "1.32.0",
+        "pytorch_ms": 17.229,
+        "onnx_ms": 9.5128,
+        "pixel_class_agreement": 1.0,
+        "largest_logit_difference": 1.1920928955078125e-07,
+        "input": "Seeded random input, batch size 1, forward pass only",
+        "model_name": "urban-skin-walls",
+        "version": 1,
+        "onnx": "artifacts\\pipeline\\comparison\\walls\\exports\\walls_tiny_unet-5ff6a6249558.onnx",
+        "validation_run": "b3540dd14d1540ebb1765a7c641e7e19"
+      },
+      {
+        "dataset": "walls",
+        "architecture": "residual_unet",
+        "checkpoint": "walls_residual_unet.pt",
+        "checkpoint_sha256": "9f0354a8da631032e126504b91f0420c1882707847339a08c470c50dda3b36e9",
+        "runtime": "Windows AMD64, 1 CPU thread per runtime",
+        "image_size": 128,
+        "warmup_runs": 5,
+        "timed_runs": 30,
+        "pytorch_version": "2.15.0+cpu",
+        "onnxruntime_version": "1.32.0",
+        "pytorch_ms": 96.0972,
+        "onnx_ms": 56.4998,
+        "pixel_class_agreement": 1.0,
+        "largest_logit_difference": 2.5033950805664062e-06,
+        "input": "Seeded random input, batch size 1, forward pass only",
+        "model_name": "urban-skin-walls",
+        "version": 2,
+        "onnx": "artifacts\\pipeline\\comparison\\walls\\exports\\walls_residual_unet-9f0354a8da63.onnx",
+        "validation_run": "e40cb9e2d2ef404692dd78e76d498e1c"
+      }
+    ],
+    "facade": [
+      {
+        "dataset": "facade",
+        "architecture": "tiny_unet",
+        "checkpoint": "facade_tiny_unet.pt",
+        "checkpoint_sha256": "196079860518fb1510ee77ade2e8525952e6d5b983aaa1e62732a1e71f35c65a",
+        "runtime": "Windows AMD64, 1 CPU thread per runtime",
+        "image_size": 128,
+        "warmup_runs": 5,
+        "timed_runs": 30,
+        "pytorch_version": "2.15.0+cpu",
+        "onnxruntime_version": "1.32.0",
+        "pytorch_ms": 18.0228,
+        "onnx_ms": 9.0941,
+        "pixel_class_agreement": 1.0,
+        "largest_logit_difference": 9.5367431640625e-07,
+        "input": "Seeded random input, batch size 1, forward pass only",
+        "model_name": "urban-skin-facade",
+        "version": 1,
+        "onnx": "artifacts\\pipeline\\comparison\\facade\\exports\\facade_tiny_unet-196079860518.onnx",
+        "validation_run": "4b10d202c6604e97a4ad27129be3013a"
+      },
+      {
+        "dataset": "facade",
+        "architecture": "residual_unet",
+        "checkpoint": "facade_residual_unet.pt",
+        "checkpoint_sha256": "870d8820d1bcbe0ab8f60b8f7e9150b3ae11abab05d65afe5a6a77959267f582",
+        "runtime": "Windows AMD64, 1 CPU thread per runtime",
+        "image_size": 128,
+        "warmup_runs": 5,
+        "timed_runs": 30,
+        "pytorch_version": "2.15.0+cpu",
+        "onnxruntime_version": "1.32.0",
+        "pytorch_ms": 86.4059,
+        "onnx_ms": 52.4123,
+        "pixel_class_agreement": 1.0,
+        "largest_logit_difference": 3.337860107421875e-06,
+        "input": "Seeded random input, batch size 1, forward pass only",
+        "model_name": "urban-skin-facade",
+        "version": 2,
+        "onnx": "artifacts\\pipeline\\comparison\\facade\\exports\\facade_residual_unet-870d8820d1bc.onnx",
+        "validation_run": "a6eac2475d87487b823b5a92d9b05cad"
+      }
+    ],
+    "corrosion": [
+      {
+        "dataset": "corrosion",
+        "architecture": "tiny_unet",
+        "checkpoint": "corrosion_tiny_unet.pt",
+        "checkpoint_sha256": "ca65dbe1b8c3a7f7f3ed3f50d1d9310a888306c18b845715234ae8455b3a08ab",
+        "runtime": "Windows AMD64, 1 CPU thread per runtime",
+        "image_size": 128,
+        "warmup_runs": 5,
+        "timed_runs": 30,
+        "pytorch_version": "2.15.0+cpu",
+        "onnxruntime_version": "1.32.0",
+        "pytorch_ms": 13.1664,
+        "onnx_ms": 7.8616,
+        "pixel_class_agreement": 1.0,
+        "largest_logit_difference": 3.814697265625e-06,
+        "input": "Seeded random input, batch size 1, forward pass only",
+        "model_name": "urban-skin-corrosion",
+        "version": 3,
+        "onnx": "artifacts\\pipeline\\dvc\\corrosion\\exports\\corrosion_tiny_unet-ca65dbe1b8c3.onnx",
+        "validation_run": "30acf8a761694f87ac50095533ac4f69"
+      },
+      {
+        "dataset": "corrosion",
+        "architecture": "residual_unet",
+        "checkpoint": "corrosion_residual_unet.pt",
+        "checkpoint_sha256": "fd855aaab1a6889fd31fd61bf4fe6e6759764683579288b1f423ca66a181d81b",
+        "runtime": "Windows AMD64, 1 CPU thread per runtime",
+        "image_size": 128,
+        "warmup_runs": 5,
+        "timed_runs": 30,
+        "pytorch_version": "2.15.0+cpu",
+        "onnxruntime_version": "1.32.0",
+        "pytorch_ms": 74.1348,
+        "onnx_ms": 47.3478,
+        "pixel_class_agreement": 1.0,
+        "largest_logit_difference": 3.814697265625e-06,
+        "input": "Seeded random input, batch size 1, forward pass only",
+        "model_name": "urban-skin-corrosion",
+        "version": 2,
+        "onnx": "artifacts\\pipeline\\dvc\\corrosion\\exports\\corrosion_residual_unet-fd855aaab1a6.onnx",
+        "validation_run": "2a84d297a7fb4fe3ad40ee9be827a05f"
+      }
+    ],
+    "floodnet": [
+      {
+        "dataset": "floodnet",
+        "architecture": "tiny_unet",
+        "checkpoint": "floodnet_tiny_unet.pt",
+        "checkpoint_sha256": "52fae308f2766508e806a51e1956d0faabaea7d3f3a675d257ae5bf4142b1dc0",
+        "runtime": "Windows AMD64, 1 CPU thread per runtime",
+        "image_size": 128,
+        "warmup_runs": 5,
+        "timed_runs": 30,
+        "pytorch_version": "2.15.0+cpu",
+        "onnxruntime_version": "1.32.0",
+        "pytorch_ms": 13.9796,
+        "onnx_ms": 9.0406,
+        "pixel_class_agreement": 1.0,
+        "largest_logit_difference": 4.917383193969727e-07,
+        "input": "Seeded random input, batch size 1, forward pass only",
+        "model_name": "urban-skin-floodnet",
+        "version": 1,
+        "onnx": "artifacts\\pipeline\\comparison\\floodnet\\exports\\floodnet_tiny_unet-52fae308f276.onnx",
+        "validation_run": "f6de024ac9824fe586dcc2c700f8c3bc"
+      },
+      {
+        "dataset": "floodnet",
+        "architecture": "residual_unet",
+        "checkpoint": "floodnet_residual_unet.pt",
+        "checkpoint_sha256": "6466826c2235579906034ce382dc3e3238039eb340d60866b97ceaf5060f07de",
+        "runtime": "Windows AMD64, 1 CPU thread per runtime",
+        "image_size": 128,
+        "warmup_runs": 5,
+        "timed_runs": 30,
+        "pytorch_version": "2.15.0+cpu",
+        "onnxruntime_version": "1.32.0",
+        "pytorch_ms": 62.7267,
+        "onnx_ms": 51.6457,
+        "pixel_class_agreement": 1.0,
+        "largest_logit_difference": 9.5367431640625e-06,
+        "input": "Seeded random input, batch size 1, forward pass only",
+        "model_name": "urban-skin-floodnet",
+        "version": 2,
+        "onnx": "artifacts\\pipeline\\comparison\\floodnet\\exports\\floodnet_residual_unet-6466826c2235.onnx",
+        "validation_run": "181ad38509874490bdf63236a0a5b44c"
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "scenario": "24 controlled darkened variants of one public corrosion demo image",
+  "runtime": "ONNX Runtime CPU",
+  "successes": 24,
+  "invalid_payload_http_status": 400,
+  "median_ms": 4.1045,
+  "drift_window_images": 24.0,
+  "input_drift": 1.0,
+  "prediction_drift": 0.2707969341856061,
+  "memory_bytes": 144302080.0
+}

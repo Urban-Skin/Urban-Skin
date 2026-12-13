@@ -1,0 +1,27 @@
+{
+  "task": "box detection",
+  "checkpoint": "artifacts\\wall_detection\\walls_yolo11n.pt",
+  "images": {
+    "train": 256,
+    "val": 141,
+    "test": 150
+  },
+  "validation": {
+    "validation_precision": 0.00187018701870187,
+    "validation_recall": 0.07555555555555556,
+    "validation_map50": 0.0013023078212115757,
+    "validation_map50_95": 0.00046161813097794795
+  },
+  "test": {
+    "precision": 0.0018139414356050788,
+    "recall": 0.08641975308641975,
+    "map50": 0.0016328681096403335,
+    "map50_95": 0.0007696859134557944,
+    "inference_ms_per_image": 36.42707399985132
+  },
+  "device": "cpu",
+  "epochs": 4,
+  "image_size": 192,
+  "parameter_count": 2590815,
+  "test_run_id": "e2db984ab6194108ac419f9c776e5440"
+}

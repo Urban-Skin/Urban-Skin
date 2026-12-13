@@ -17,3 +17,102 @@ stages:
       hash: md5
       md5: 91c3ffa354df56ad1fa810ccc4aec65f
       size: 652
+  prepare:
+    cmd: python -m scripts.model_pipeline prepare --dataset corrosion
+    deps:
+    - path: data/Corrosion Condition State Semantic Segmentation Dataset
+      hash: md5
+      md5: 028f39015bbcd1b36377313462f37ba4.dir
+      size: 394068786
+      nfiles: 2203
+    - path: scripts/model_pipeline.py
+      hash: md5
+      md5: 9985e26767d490f2395121ed457473e7
+      size: 9788
+    - path: src/urban_skin/data/prepare_datasets.py
+      hash: md5
+      md5: 78d1a023e18f292dc13b388aeabb1ef3
+      size: 8298
+    params:
+      params.yaml:
+        comparison.seed: 42
+    outs:
+    - path: data/processed/defense_corrosion.json
+      hash: md5
+      md5: f14ef6a26ace367b9b3696c8ec94d8d8
+      size: 583147
+  train:
+    cmd: python -m scripts.model_pipeline train --dataset corrosion --work-dir
+      artifacts/pipeline/dvc
+    deps:
+    - path: data/processed/defense_corrosion.json
+      hash: md5
+      md5: f14ef6a26ace367b9b3696c8ec94d8d8
+      size: 583147
+    - path: scripts/model_pipeline.py
+      hash: md5
+      md5: 9985e26767d490f2395121ed457473e7
+      size: 9788
+    - path: src/urban_skin/data/universal_segmentation_dataset.py
+      hash: md5
+      md5: 10b945a5746f72a90e8491ad0cfb7d4b
+      size: 2430
+    - path: src/urban_skin/models/losses.py
+      hash: md5
+      md5: 6399c0e72402e1d885102a69b6a7f14f
+      size: 864
+    - path: src/urban_skin/models/segmentation.py
+      hash: md5
+      md5: 32c98f2436ee1a6fb42eef549cdb8f2a
+      size: 3599
+    params:
+      params.yaml:
+        comparison:
+          seed: 42
+          image_size: 128
+          batch_size: 8
+          epochs: 5
+          training_cap: 256
+          validation_cap: 128
+          cpu_threads: 4
+          learning_rate: 0.001
+          folds: 3
+          cv_cap: 128
+          cv_epochs: 3
+    outs:
+    - path: artifacts/pipeline/dvc/corrosion/train
+      hash: md5
+      md5: 46ac59b147bde2414ebb894e1b007abd.dir
+      size: 2092441
+      nfiles: 2
+  evaluate:
+    cmd: python -m scripts.model_pipeline evaluate --dataset corrosion
+      --work-dir artifacts/pipeline/dvc
+    deps:
+    - path: artifacts/pipeline/dvc/corrosion/train
+      hash: md5
+      md5: 46ac59b147bde2414ebb894e1b007abd.dir
+      size: 2092441
+      nfiles: 2
+    - path: data/processed/defense_corrosion.json
+      hash: md5
+      md5: f14ef6a26ace367b9b3696c8ec94d8d8
+      size: 583147
+    - path: scripts/measure_results.py
+      hash: md5
+      md5: ea9b798b3c827e9562579e51aa633989
+      size: 7953
+    - path: scripts/model_pipeline.py
+      hash: md5
+      md5: 9985e26767d490f2395121ed457473e7
+      size: 9788
+    params:
+      params.yaml:
+        comparison.cpu_threads: 4
+        comparison.validation_cap: 128
+    outs:
+    - path: artifacts/pipeline/dvc/corrosion/eval
+      hash: md5
+      md5: 4cbba4d8aa37323edb0fc28ca71cc074.dir
+      size: 7910
+      nfiles: 3

@@ -1,0 +1,17 @@
+{
+  "dataset": "corrosion",
+  "architecture": "tiny_unet",
+  "checkpoint": "corrosion_tiny_unet_weighted.pt",
+  "checkpoint_sha256": "5678579cffe521addd059b259623a28f622211640fbca8c2f3dce7bd7abbefac",
+  "runtime": "Windows AMD64, 1 CPU thread per runtime",
+  "image_size": 128,
+  "warmup_runs": 5,
+  "timed_runs": 30,
+  "pytorch_version": "2.15.0+cpu",
+  "onnxruntime_version": "1.32.0",
+  "pytorch_ms": 12.5515,
+  "onnx_ms": 7.2952,
+  "pixel_class_agreement": 1.0,
+  "largest_logit_difference": 3.337860107421875e-06,
+  "input": "Seeded random input, batch size 1, forward pass only"
+}

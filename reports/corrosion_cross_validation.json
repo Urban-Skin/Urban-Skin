@@ -1,0 +1,37 @@
+{
+  "method": "Seeded label-stratified folds of a 128-image source-training subset",
+  "rows": [
+    {
+      "samples": 43,
+      "training_samples": 85,
+      "mean_iou": 0.168281,
+      "mean_dice": 0.288083,
+      "run_id": "d80b3c391a75431c861e066c05e53691",
+      "train_run_id": "a07c733a158e452385a56f942422822f"
+    },
+    {
+      "samples": 43,
+      "training_samples": 85,
+      "mean_iou": 0.15271,
+      "mean_dice": 0.264959,
+      "run_id": "cb09a83e95b94e43a51611ebb937b773",
+      "train_run_id": "b9fe114954cf46a2a941b43cd55fced7"
+    },
+    {
+      "samples": 42,
+      "training_samples": 86,
+      "mean_iou": 0.174713,
+      "mean_dice": 0.297456,
+      "run_id": "eb295d791c674622814922762413f84b",
+      "train_run_id": "cbb6213afdbd44d1ac468fe1ca767d7b"
+    }
+  ],
+  "mean": {
+    "mean_iou": 0.16523466666666667,
+    "mean_dice": 0.2834993333333333
+  },
+  "sample_std": {
+    "mean_iou": 0.011313404100151872,
+    "mean_dice": 0.016726363990220146
+  }
+}

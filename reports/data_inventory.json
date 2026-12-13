@@ -1,0 +1,144 @@
+{
+  "dacl10k": {
+    "splits": {
+      "testdev": 1012,
+      "train": 6935,
+      "validation": 975
+    },
+    "classes": [
+      "ACrack",
+      "Bearing",
+      "Cavity",
+      "Crack",
+      "Drainage",
+      "EJoint",
+      "Efflorescence",
+      "ExposedRebars",
+      "Graffiti",
+      "Hollowareas",
+      "JTape",
+      "PEquipment",
+      "Restformwork",
+      "Rockpocket",
+      "Rust",
+      "Spalling",
+      "WConccor",
+      "Weathering",
+      "Wetspot"
+    ],
+    "images_with_masks": 0,
+    "annotation_presence_by_class": {
+      "ACrack": 374,
+      "Spalling": 3739,
+      "Crack": 1981,
+      "JTape": 895,
+      "Rust": 3915,
+      "Weathering": 3096,
+      "PEquipment": 1494,
+      "Efflorescence": 1729,
+      "Hollowareas": 1252,
+      "Bearing": 835,
+      "WConccor": 303,
+      "Drainage": 1181,
+      "Wetspot": 1109,
+      "Rockpocket": 363,
+      "Restformwork": 846,
+      "Cavity": 1355,
+      "EJoint": 446,
+      "ExposedRebars": 877,
+      "Graffiti": 941
+    }
+  },
+  "walls": {
+    "splits": {
+      "train": 1125,
+      "validation": 141,
+      "test": 150
+    },
+    "classes": [
+      "crack",
+      "mold",
+      "peeling_paint",
+      "stairstep_crack",
+      "water_seepage"
+    ],
+    "images_with_masks": 0,
+    "annotation_presence_by_class": {
+      "peeling_paint": 240,
+      "crack": 594,
+      "stairstep_crack": 282,
+      "mold": 192,
+      "water_seepage": 177
+    }
+  },
+  "facade": {
+    "splits": {
+      "train": 2035,
+      "test": 83,
+      "validation": 108
+    },
+    "classes": [
+      "balcony-fence_1",
+      "car_2",
+      "facade_0",
+      "facade_3",
+      "fence_4",
+      "non-building-infrastructure_5",
+      "shop_6",
+      "street_7",
+      "traffic-infrastructure_8",
+      "vegetation_9",
+      "window_10"
+    ],
+    "images_with_masks": 0,
+    "annotation_presence_by_class": {
+      "shop_6": 430,
+      "street_7": 844,
+      "non-building-infrastructure_5": 542,
+      "window_10": 2226,
+      "facade_3": 2188,
+      "vegetation_9": 1855,
+      "traffic-infrastructure_8": 603,
+      "balcony-fence_1": 1408,
+      "car_2": 650,
+      "fence_4": 730
+    }
+  },
+  "corrosion": {
+    "splits": {
+      "train": 396,
+      "validation": 44
+    },
+    "classes": [
+      "2_Fair_Steel_Corrosion",
+      "3_Poor_Steel_Corrosion",
+      "4_Severe_Steel_Corrosion"
+    ],
+    "images_with_masks": 440,
+    "annotation_presence_by_class": {
+      "2_Fair_Steel_Corrosion": 432,
+      "3_Poor_Steel_Corrosion": 337,
+      "4_Severe_Steel_Corrosion": 104
+    }
+  },
+  "floodnet": {
+    "splits": {
+      "train": 1445,
+      "validation": 450,
+      "test": 448
+    },
+    "classes": [
+      "building-flooded",
+      "building-non-flooded",
+      "road-flooded",
+      "road-non-flooded",
+      "water",
+      "tree",
+      "vehicle",
+      "pool",
+      "grass"
+    ],
+    "images_with_masks": 2343,
+    "annotation_presence_by_class": {}
+  }
+}

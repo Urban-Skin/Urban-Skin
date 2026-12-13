@@ -14,6 +14,12 @@ dependencies = [
     "python-multipart>=0.0.9,<1",
     "pillow>=10,<12",
     "numpy>=1.26,<3",
+    "python-dotenv>=1,<2",
+    "sqlalchemy>=2,<2.1",
+    "pwdlib[argon2]>=0.2,<1",
+    "PyJWT>=2.8,<3",
+    "prometheus-client>=0.20,<1",
+    "psutil>=5.9,<9",
 ]
 
 [project.optional-dependencies]
@@ -25,12 +31,16 @@ dev = [
 ml = [
     "torch>=2.4,<3",
     "torchvision>=0.19,<1",
+    "onnx>=1.16,<2",
     "onnxruntime>=1.18,<2",
     "mlflow>=2.15,<3",
     "dvc>=3.50,<4",
 ]
 detection = [
     "ultralytics>=8.3,<9",
+]
+orchestration = [
+    "prefect>=3,<4",
 ]
 
 [tool.pytest.ini_options]

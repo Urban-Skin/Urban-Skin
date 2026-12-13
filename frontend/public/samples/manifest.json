@@ -1,0 +1,46 @@
+{
+  "samples": [
+    {
+      "id": "steel-1",
+      "label": "Broad surface staining",
+      "description": "Highlighted areas cover much of the metal surface.",
+      "original": "/samples/steel-1-original.jpg",
+      "overlay": "/samples/steel-1-overlay.jpg",
+      "attribution": "Eric Bianchi and Matthew Hebdon, Virginia Tech (CC0)",
+      "legend": [
+        {
+          "label": "Fair steel corrosion",
+          "color": "#3c71f2"
+        }
+      ]
+    },
+    {
+      "id": "steel-2",
+      "label": "Uneven staining",
+      "description": "The overlay shows how markings follow the visible surface.",
+      "original": "/samples/steel-2-original.jpg",
+      "overlay": "/samples/steel-2-overlay.jpg",
+      "attribution": "Eric Bianchi and Matthew Hebdon, Virginia Tech (CC0)",
+      "legend": [
+        {
+          "label": "Fair steel corrosion",
+          "color": "#3c71f2"
+        }
+      ]
+    },
+    {
+      "id": "steel-3",
+      "label": "A small patch",
+      "description": "A few highlighted regions are visible in this example.",
+      "original": "/samples/steel-3-original.jpg",
+      "overlay": "/samples/steel-3-overlay.jpg",
+      "attribution": "Eric Bianchi and Matthew Hebdon, Virginia Tech (CC0)",
+      "legend": [
+        {
+          "label": "Fair steel corrosion",
+          "color": "#3c71f2"
+        }
+      ]
+    }
+  ]
+}

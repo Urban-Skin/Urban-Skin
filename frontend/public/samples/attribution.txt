@@ -1,0 +1,13 @@
+Original photographs (0.jpeg, 10.jpeg and 11.jpeg from the original Test split):
+Eric Bianchi and Matthew Hebdon (2021), Corrosion Condition State Semantic
+Segmentation Dataset, University Libraries, Virginia Tech, CC0 1.0.
+https://doi.org/10.7294/16624663.v2
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Companion article: Bianchi and Hebdon (2022), Development of Extendable
+Open-Source Structural Inspection Datasets, Journal of Computing in Civil
+Engineering. https://doi.org/10.1061/(ASCE)CP.1943-5487.0001045
+
+Urban Skin resized the photographs and generated the displayed overlays using
+its local corrosion checkpoint. The overlays show predictions. They are not
+annotations from the original dataset.

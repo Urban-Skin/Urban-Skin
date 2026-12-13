@@ -1,0 +1,18 @@
+groups:
+  - name: urban-skin
+    rules:
+      - alert: UrbanSkinAPIDown
+        expr: up{job="urban-skin"} == 0
+        for: 30s
+        annotations:
+          summary: The Urban Skin API scrape is failing.
+      - alert: UrbanSkinSlowInference
+        expr: histogram_quantile(0.95, sum by (le) (rate(urban_skin_inference_seconds_bucket[5m]))) > 0.25
+        for: 1m
+        annotations:
+          summary: API inference p95 exceeded 250 ms.
+      - alert: UrbanSkinCorrosionDrift
+        expr: (urban_skin_prediction_drift > 0.25 or urban_skin_input_drift > 0.25) and urban_skin_drift_window_images >= 20
+        for: 30s
+        annotations:
+          summary: Input brightness or predicted class coverage shifted from the validation reference.

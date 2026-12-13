@@ -1,8 +1,42 @@
 stages:
   audit:
-    cmd: .\.venv\Scripts\python.exe -m urban_skin.data.audit --data-dir data/dacl10k --output artifacts/dacl10k_audit.json
+    cmd: python -m urban_skin.data.audit --data-dir data/dacl10k --output artifacts/dacl10k_audit.json
     deps:
       - src/urban_skin/data/audit.py
       - data/dacl10k/samples.json
     outs:
       - artifacts/dacl10k_audit.json
+  prepare:
+    cmd: python -m scripts.model_pipeline prepare --dataset corrosion
+    deps:
+      - scripts/model_pipeline.py
+      - src/urban_skin/data/prepare_datasets.py
+      - data/Corrosion Condition State Semantic Segmentation Dataset
+    params:
+      - comparison.seed
+    outs:
+      - data/processed/defense_corrosion.json
+  train:
+    cmd: python -m scripts.model_pipeline train --dataset corrosion --work-dir artifacts/pipeline/dvc
+    deps:
+      - scripts/model_pipeline.py
+      - src/urban_skin/models/segmentation.py
+      - src/urban_skin/models/losses.py
+      - src/urban_skin/data/universal_segmentation_dataset.py
+      - data/processed/defense_corrosion.json
+    params:
+      - comparison
+    outs:
+      - artifacts/pipeline/dvc/corrosion/train
+  evaluate:
+    cmd: python -m scripts.model_pipeline evaluate --dataset corrosion --work-dir artifacts/pipeline/dvc
+    deps:
+      - scripts/model_pipeline.py
+      - scripts/measure_results.py
+      - data/processed/defense_corrosion.json
+      - artifacts/pipeline/dvc/corrosion/train
+    params:
+      - comparison.validation_cap
+      - comparison.cpu_threads
+    outs:
+      - artifacts/pipeline/dvc/corrosion/eval

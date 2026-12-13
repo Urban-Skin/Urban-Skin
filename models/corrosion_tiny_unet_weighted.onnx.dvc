@@ -1,0 +1,5 @@
+outs:
+- md5: 3d4d610f3a9a300decb1897100ca66cf
+  size: 106839
+  hash: md5
+  path: corrosion_tiny_unet_weighted.onnx

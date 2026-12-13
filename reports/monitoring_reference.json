@@ -1,0 +1,23 @@
+{
+  "dataset": "corrosion",
+  "checkpoint_sha256": "5678579cffe521addd059b259623a28f622211640fbca8c2f3dce7bd7abbefac",
+  "samples": 44,
+  "classes": [
+    "Background",
+    "2_Fair_Steel_Corrosion",
+    "3_Poor_Steel_Corrosion",
+    "4_Severe_Steel_Corrosion"
+  ],
+  "prediction_fractions": [
+    0.7280051491477273,
+    0.2719948508522727,
+    0.0,
+    0.0
+  ],
+  "brightness_fractions": [
+    0.0,
+    0.7272727272727273,
+    0.2727272727272727,
+    0.0
+  ]
+}

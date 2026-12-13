@@ -1,59 +1,90 @@
 """FastAPI application for Urban Skin."""
 
-import os
-import platform
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import Depends, FastAPI, File, Form, HTTPException, Response, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.security import HTTPAuthorizationCredentials
+from prometheus_client import CONTENT_TYPE_LATEST, generate_latest
+from sqlalchemy.orm import Session
 
-from .inference import DATASETS, InferenceService
+from .auth import router as auth_router
+from .db.session import get_db, initialize_database
+from .developer import require_developer
+from .developer import router as developer_router
+from .inference import DATASETS
+from .monitoring import refresh, registry
+from .projects import router as projects_router
 from .schemas import (
     BatchPredictionResponse,
     HealthResponse,
     ModelMetadata,
     PredictionResponse,
 )
+from .security import bearer_scheme
+from .services import inference_service as service
+from .settings import CORS_ORIGINS
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
+    initialize_database()
+    yield
+
 
 app = FastAPI(
     title="Urban Skin API",
     version="0.1.0",
     description="Damage perception and explainable infrastructure-priority service.",
+    lifespan=lifespan,
 )
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
-        "http://127.0.0.1:5173",
-        "http://localhost:3000",
-    ],
+    allow_origins=CORS_ORIGINS,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
-service = InferenceService()
+
+
+@app.get("/metrics", include_in_schema=False)
+def metrics() -> Response:
+    refresh()
+    return Response(generate_latest(registry), media_type=CONTENT_TYPE_LATEST)
 
 
 @app.get("/health", response_model=HealthResponse, tags=["system"])
 async def health() -> HealthResponse:
-    device = os.getenv("DEVICE")
-    if not device:
-        try:
-            import torch
+    try:
+        import torch
 
-            device = "cuda:0" if torch.cuda.is_available() else "cpu"
-        except ImportError:
-            device = "cpu"
+        gpu_available = torch.cuda.is_available()
+    except ImportError:
+        gpu_available = False
     return HealthResponse(
         status="ok",
         model_loaded=service.model_loaded,
         model_version=service.model_version,
-        device=device or platform.processor() or "cpu",
+        device="cpu",
+        gpu_available=gpu_available,
     )
 
 
 @app.get("/model/metadata", response_model=ModelMetadata, tags=["model"])
-async def model_metadata(dataset: str = "dacl10k") -> ModelMetadata:
-    return service.metadata(dataset)
+async def model_metadata(
+    dataset: str = "dacl10k",
+    credentials: HTTPAuthorizationCredentials | None = Depends(bearer_scheme),
+    db: Session = Depends(get_db),
+) -> ModelMetadata:
+    metadata = service.metadata(dataset)
+    if dataset == "corrosion" and metadata.model_loaded:
+        try:
+            require_developer(credentials, db)
+        except HTTPException:
+            return metadata
+        metadata.metrics = service.validation_metrics(dataset)
+    return metadata
 
 
 @app.post("/predict", response_model=PredictionResponse, tags=["inference"])
@@ -151,3 +182,8 @@ async def predict_batch(
         ranked_photos=ranked,
         errors=errors,
     )
+
+
+app.include_router(auth_router)
+app.include_router(projects_router)
+app.include_router(developer_router)

@@ -5,9 +5,10 @@ from pathlib import Path
 import pytest
 import torch
 from fastapi.testclient import TestClient
-from PIL import Image
+from PIL import ExifTags, Image
 
 from backend.app.main import app, service
+from urban_skin.models.export_onnx import export
 from urban_skin.models.segmentation import TinyUNet
 
 client = TestClient(app)
@@ -42,8 +43,12 @@ def test_predict_returns_service_unavailable_without_weights() -> None:
     assert "No trained checkpoint" in response.json()["detail"]
 
 
+@pytest.mark.parametrize("orientation, expected_size", [(1, (30, 20)), (6, (20, 30))])
 def test_visualize_returns_class_colored_overlay(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    orientation: int,
+    expected_size: tuple[int, int],
 ) -> None:
     checkpoint_path = tmp_path / "tiny-test.pt"
     torch.manual_seed(7)
@@ -61,21 +66,89 @@ def test_visualize_returns_class_colored_overlay(
     )
     monkeypatch.setattr(service, "model_path", checkpoint_path)
     image = BytesIO()
-    Image.new("RGB", (20, 20), (120, 80, 60)).save(image, format="PNG")
+    exif = Image.Exif()
+    exif[ExifTags.Base.Orientation] = orientation
+    Image.new("RGB", (30, 20), (120, 80, 60)).save(image, format="JPEG", exif=exif)
 
     response = client.post(
         "/predict/visualize",
-        files={"image": ("photo.png", image.getvalue(), "image/png")},
+        files={"image": ("photo.jpg", image.getvalue(), "image/jpeg")},
     )
 
     assert response.status_code == 200
     prediction = response.json()
-    assert prediction["filename"] == "photo.png"
+    assert prediction["filename"] == "photo.jpg"
     media_type, encoded = prediction["overlay_data_url"].split(",", maxsplit=1)
     assert media_type == "data:image/jpeg;base64"
     with Image.open(BytesIO(base64.b64decode(encoded))) as overlay:
         assert overlay.format == "JPEG"
-        assert overlay.size == (20, 20)
+        assert overlay.size == expected_size
+
+
+def test_dacl10k_prediction_abstains_on_confident_background(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    checkpoint_path = tmp_path / "background.pt"
+    checkpoint_path.touch()
+    monkeypatch.setattr(service, "model_path", checkpoint_path)
+    model = TinyUNet(number_of_classes=2).eval()
+    with torch.no_grad():
+        model.head.weight.zero_()
+        model.head.bias.copy_(torch.tensor([8.0, -8.0]))
+    service._model_cache["dacl10k"] = (model, 16, ["Crack"], {})
+
+    image = BytesIO()
+    Image.new("RGB", (20, 20)).save(image, format="PNG")
+    response = client.post(
+        "/predict", files={"image": ("bridge.png", image.getvalue(), "image/png")},
+    )
+
+    assert response.status_code == 200
+    prediction = response.json()
+    assert prediction["mean_confidence"] > 0.99
+    assert prediction["uncertain"] is True
+    assert prediction["condition_score"] is None
+    assert prediction["priority"] is None
+
+
+def test_exported_onnx_checkpoint_preserves_predictions(tmp_path, monkeypatch) -> None:
+    pytest.importorskip("onnx")
+    pytest.importorskip("onnxruntime")
+    checkpoint = tmp_path / "parity.pt"
+    onnx_path = tmp_path / "parity.onnx"
+    torch.manual_seed(27)
+    torch.save(
+        {
+            "model_state": TinyUNet(number_of_classes=2).state_dict(),
+            "number_of_classes": 2,
+            "classes": ["Crack"],
+            "image_size": 16,
+        },
+        checkpoint,
+    )
+    benchmark = export(checkpoint, "dacl10k", onnx_path)
+    assert benchmark["pixel_class_agreement"] == 1.0
+    image = BytesIO()
+    Image.new("RGB", (25, 20), (60, 100, 120)).save(image, format="PNG")
+    uploads = {"image": ("sample.png", image.getvalue(), "image/png")}
+
+    monkeypatch.setattr(service, "model_path", checkpoint)
+    expected = client.post("/predict/visualize", files=uploads)
+    assert expected.status_code == 200
+
+    service._model_cache.clear()
+    monkeypatch.setattr(service, "model_path", onnx_path)
+    meta = client.get("/model/metadata")
+    assert meta.status_code == 200
+    assert meta.json()["runtime"] == "ONNX Runtime"
+    exported = client.post("/predict/visualize", files=uploads)
+    assert exported.status_code == 200
+    for key in ("class_percentages", "overlay_data_url", "priority", "condition_score"):
+        assert exported.json()[key] == expected.json()[key]
+
+    service._model_cache.clear()
+    onnx_path.write_bytes(b"invalid ONNX file")
+    assert client.get("/model/metadata").status_code == 503
 
 
 @pytest.mark.parametrize("endpoint", ["/analyze", "/predict/batch"])

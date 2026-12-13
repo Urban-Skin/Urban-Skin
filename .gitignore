@@ -22,7 +22,9 @@ data/processed/*
 !data/processed/.gitkeep
 /artifacts/
 /mlruns/
-/models/
+/models/*
+!/models/*.dvc
+/storage/
 uv.lock
 
 # Frontend

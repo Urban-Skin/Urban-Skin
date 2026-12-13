@@ -8,6 +8,7 @@ class HealthResponse(BaseModel):
     model_loaded: bool
     model_version: str
     device: str
+    gpu_available: bool = False
 
 
 class ModelMetadata(BaseModel):
@@ -18,6 +19,7 @@ class ModelMetadata(BaseModel):
     model_version: str
     classes: list[str] = Field(default_factory=list)
     metrics: dict[str, float] = Field(default_factory=dict)
+    runtime: str = "PyTorch"
 
 
 class PredictionResponse(BaseModel):
@@ -27,10 +29,15 @@ class PredictionResponse(BaseModel):
     latency_ms: float
     detections: list[dict[str, object]] = Field(default_factory=list)
     class_percentages: dict[str, float] = Field(default_factory=dict)
+    damage_class_percentages: dict[str, float] = Field(default_factory=dict)
+    damage_percent: float = 0.0
     affected_area_percent: float = 0.0
     mean_confidence: float = 0.0
     condition_score: float | None = None
     priority: str | None = None
+    severity: str = "Uncertain"
+    explanation: str = ""
+    uncertain: bool = False
     overlay_data_url: str | None = None
 
 

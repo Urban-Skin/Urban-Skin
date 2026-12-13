@@ -1,0 +1,44 @@
+.developer-page {
+  max-width: 76rem;
+  margin: 0 auto;
+  min-width: 0;
+  padding: clamp(var(--s4), 3vw, var(--s6));
+}
+.developer-intro { margin-bottom: 1.5rem; }
+.developer-intro h1 { margin: 0; font-size: clamp(1.65rem, 3vw, 2.3rem); letter-spacing: -.04em; }
+.developer-intro p { color: var(--muted); }
+.developer-page [role="alert"] { padding: var(--s3); color: var(--urgent-ink); background: var(--urgent-bg); border-radius: var(--control-radius); }
+.developer-panel {
+  margin-bottom: var(--s4);
+  padding: var(--s4);
+  border: 1px solid var(--line);
+  border-radius: var(--panel-radius);
+  background: var(--surface);
+}
+.developer-panel h2 { margin: 0 0 var(--s2); font-size: 1.12rem; }
+.developer-panel select {
+  display: block;
+  min-height: var(--control-height);
+  max-width: 100%;
+  margin: var(--s2) 0 var(--s4);
+  padding-inline: var(--s2);
+  border: 1px solid var(--control-line);
+  border-radius: var(--control-radius);
+  background: var(--surface);
+  color: var(--text);
+}
+.developer-table { overflow-x: auto; margin: 0.85rem 0; }
+.developer-table table { width: 100%; border-collapse: collapse; font-size: 0.91rem; }
+.developer-table th, .developer-table td {
+  border-bottom: 1px solid var(--line);
+  padding: var(--s2) var(--s3);
+  text-align: left;
+  white-space: nowrap;
+}
+.developer-table thead th { background: var(--surface-raised); color: var(--muted); }
+.developer-table td { font: .82rem var(--mono); font-variant-numeric: tabular-nums; }
+.developer-table small { display: block; margin-top: 0.2rem; font-weight: 400; }
+.developer-note { font-size: 0.9rem; line-height: 1.55; }
+.developer-status, .developer-benchmark { display: flex; gap: 0.6rem 1.25rem; flex-wrap: wrap; }
+.developer-status { padding-left: 1.25rem; }
+.developer-benchmark dd { margin: 0; color: var(--primary-strong); font: 650 1.2rem var(--mono); }

@@ -4,6 +4,8 @@ WORKDIR /app
 COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci
 COPY frontend ./
+ARG VITE_DEV_MODE=false
+ENV VITE_DEV_MODE=$VITE_DEV_MODE
 RUN npm run build
 
 FROM nginx:alpine AS runtime

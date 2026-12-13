@@ -1,0 +1,506 @@
+{
+  "results": [
+    {
+      "dataset": "facade",
+      "architecture": "tiny_unet",
+      "variant": "Corrected facade labels",
+      "checkpoint": "facade_tiny_unet_weighted.pt",
+      "checkpoint_sha256": "64d083cba9d9dd6a9110c11e7f7763fa3f1742d67d74cc1a5b3ae2a139de03a4",
+      "split": "test",
+      "samples": 83,
+      "image_size": 128,
+      "training_samples": 128,
+      "training_sample_cap": null,
+      "epochs": 2,
+      "mean_iou": 0.054122,
+      "mean_dice": 0.070233,
+      "precision": 0.054122,
+      "recall": 0.1,
+      "size_bytes": 110719,
+      "latency_ms": null,
+      "latency_forwards": 0,
+      "latency_cpu_threads": null,
+      "per_class": {
+        "balcony-fence_1": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "car_2": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "facade_0": {
+          "iou": null,
+          "dice": null,
+          "precision": null,
+          "recall": null
+        },
+        "facade_3": {
+          "iou": 0.541221,
+          "dice": 0.702327,
+          "precision": 0.541221,
+          "recall": 1.0
+        },
+        "fence_4": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "non-building-infrastructure_5": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "shop_6": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "street_7": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "traffic-infrastructure_8": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "vegetation_9": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "window_10": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        }
+      },
+      "confusion_matrix": {
+        "classes": [
+          "Background",
+          "balcony-fence_1",
+          "car_2",
+          "facade_0",
+          "facade_3",
+          "fence_4",
+          "non-building-infrastructure_5",
+          "shop_6",
+          "street_7",
+          "traffic-infrastructure_8",
+          "vegetation_9",
+          "window_10"
+        ],
+        "counts": [
+          [
+            0,
+            0,
+            0,
+            0,
+            197494,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            30731,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            18439,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            735991,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            35310,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            12697,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            35388,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            81599,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            2085,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            147623,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            62515,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "run_id": null,
+      "experiment_id": null,
+      "train_run_id": "0f4f39e809ac4d61bb86793952d7078f",
+      "source": "Read-only PyTorch evaluation of the existing checkpoint",
+      "note": "Checkpoint selected by measured validation IoU before held-out test evaluation.",
+      "parameter_count": 25868,
+      "device": "cpu"
+    },
+    {
+      "dataset": "floodnet",
+      "architecture": "residual_unet",
+      "variant": "Residual comparison",
+      "checkpoint": "floodnet_residual_unet.pt",
+      "checkpoint_sha256": "0d04144c2232ad340a3d7b11cdee7c384096749d8160d9207e0c81bed4ece138",
+      "split": "test",
+      "samples": 448,
+      "image_size": 128,
+      "training_samples": 64,
+      "training_sample_cap": null,
+      "epochs": 1,
+      "mean_iou": 0.064729,
+      "mean_dice": 0.085016,
+      "precision": 0.232917,
+      "recall": 0.113912,
+      "size_bytes": 1982929,
+      "latency_ms": null,
+      "latency_forwards": 0,
+      "latency_cpu_threads": null,
+      "per_class": {
+        "building-flooded": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "building-non-flooded": {
+          "iou": 0.024202,
+          "dice": 0.047261,
+          "precision": 0.441131,
+          "recall": 0.024968
+        },
+        "road-flooded": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "road-non-flooded": {
+          "iou": 8.1e-05,
+          "dice": 0.000163,
+          "precision": 0.059308,
+          "recall": 8.1e-05
+        },
+        "water": {
+          "iou": 0.000285,
+          "dice": 0.00057,
+          "precision": 0.038292,
+          "recall": 0.000287
+        },
+        "tree": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "vehicle": {
+          "iou": 0.0,
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "pool": {
+          "iou": 0.000732,
+          "dice": 0.001463,
+          "precision": 1.0,
+          "recall": 0.000732
+        },
+        "grass": {
+          "iou": 0.557258,
+          "dice": 0.715691,
+          "precision": 0.557526,
+          "recall": 0.999136
+        }
+      },
+      "confusion_matrix": {
+        "classes": [
+          "Background",
+          "building-flooded",
+          "building-non-flooded",
+          "road-flooded",
+          "road-non-flooded",
+          "water",
+          "tree",
+          "vehicle",
+          "pool",
+          "grass"
+        ],
+        "counts": [
+          [
+            0,
+            0,
+            46,
+            0,
+            0,
+            112,
+            0,
+            0,
+            0,
+            156426
+          ],
+          [
+            0,
+            0,
+            91,
+            0,
+            0,
+            297,
+            0,
+            0,
+            0,
+            119970
+          ],
+          [
+            0,
+            0,
+            6287,
+            0,
+            19,
+            3245,
+            0,
+            0,
+            0,
+            242252
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            162022
+          ],
+          [
+            0,
+            0,
+            4695,
+            0,
+            36,
+            562,
+            0,
+            0,
+            0,
+            436564
+          ],
+          [
+            0,
+            0,
+            529,
+            0,
+            266,
+            226,
+            0,
+            0,
+            0,
+            785744
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            1311030
+          ],
+          [
+            0,
+            0,
+            461,
+            0,
+            4,
+            169,
+            0,
+            0,
+            0,
+            11108
+          ],
+          [
+            0,
+            0,
+            166,
+            0,
+            16,
+            5,
+            0,
+            0,
+            10,
+            13465
+          ],
+          [
+            0,
+            0,
+            1977,
+            0,
+            266,
+            1284,
+            0,
+            0,
+            0,
+            4080680
+          ]
+        ]
+      },
+      "run_id": null,
+      "experiment_id": null,
+      "train_run_id": "152647cbd08a47dcb22f0050612e41ed",
+      "source": "Read-only PyTorch evaluation of the existing checkpoint",
+      "note": "Checkpoint selected by measured validation IoU before held-out test evaluation.",
+      "parameter_count": 488042,
+      "device": "cpu"
+    }
+  ]
+}
