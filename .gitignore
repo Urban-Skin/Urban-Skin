@@ -38,3 +38,5 @@ frontend/dist/
 dacl10k-toolkit-master.zip
 FloodNet.zip
 urban_skin_v2_patch.zip
+
+.venv-gpu/

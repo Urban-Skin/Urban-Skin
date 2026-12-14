@@ -17,6 +17,8 @@ images, and reports stay on the local machine.
 
 ## Run the project and prepare both defenses
 
+The [French MLOps handoff PDF](docs/MLOps_Handover.pdf) maps the course requirements to the local and hosted verification results and explains how to present the model registry.
+
 Start in PowerShell at the repository root. A fresh machine needs Python,
 Node.js, Docker Desktop for Compose, and the matching local data/model artifacts.
 Use the [setup instructions](#requirements) below for native development.
@@ -41,6 +43,10 @@ Open **Inspection demo** from the customer header to run inference on a sample p
 ```
 
 At [MLflow](http://127.0.0.1:5000), open **Experiments**, select the corrosion experiments, compare the runs and inspect **Parameters**, **Metrics** and **Artifacts**. Open **Models → urban-skin-corrosion** and check the `champion` alias and version tags. The original serving training and evaluation runs are `bf94ae0702a34345b5869988fcfd4fa8` and `c1191a32906146e294fc802a8731af5d`. The [generated evidence](#evidence) links later runs to each comparison row.
+
+Run `python -m scripts.check_registry` from the repository root to verify the registered ONNX file hashes, the local validation runs, and the corrosion champion against the serving file.
+
+If the Models page returns HTTP 500 with MLflow 2.22.5, check that its environment uses the project's SQLAlchemy 2.0 constraint. The handoff guide includes an isolated environment and the two-store startup command.
 
 ### 3. Check DVC, Prefect and continuous training
 

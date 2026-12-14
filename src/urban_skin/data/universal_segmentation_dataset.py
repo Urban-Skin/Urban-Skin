@@ -37,7 +37,7 @@ class UniversalSegmentationDataset(Dataset[tuple[torch.Tensor, torch.Tensor]]):
             image = image.resize((self.image_size, self.image_size), Image.Resampling.BILINEAR)
         if record.get("mask"):
             with Image.open(self.root / record["mask"]) as source_mask:
-                mask = source_mask.convert("L").resize(
+                mask = (source_mask if source_mask.mode == "P" else source_mask.convert("L")).resize(
                     (self.image_size, self.image_size), Image.Resampling.NEAREST
                 )
             mask_array = np.asarray(mask, dtype=np.int64)
